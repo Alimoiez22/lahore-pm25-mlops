@@ -1,0 +1,69 @@
+{
+  "cpu_count": 8,
+  "files": {
+    "sentinel_dim_location.csv": {
+      "bytes": 231,
+      "rows": 2,
+      "sha256": "13ea58a0a8e5f11227fdbd09d0fda773d8fe1e43613741a994fa6f0f1c42bb5f"
+    },
+    "sentinel_fact_hourly.csv": {
+      "bytes": 3824707,
+      "rows": 48291,
+      "sha256": "1cff665a2d62412e399f4503291cac34057fd2d5bc752d8a996e40893efff095"
+    },
+    "sentinel_mart_daily.csv": {
+      "bytes": 122394,
+      "rows": 2438,
+      "sha256": "5215272b0c48bbe6b5d0afd0cd85efa5c78d4545230cfed71c2fe6ee35ad4398"
+    },
+    "sentinel_publication_status.csv": {
+      "bytes": 129140,
+      "rows": 2438,
+      "sha256": "6aeeea844be5276b9f22106beb8ef19604b1b32efa5ceae6be5666e0105b8f3a"
+    },
+    "weather_era5_4568423.csv": {
+      "bytes": 3785154,
+      "rows": 66264,
+      "sha256": "46a94f2ccc1baf24d66491f88ea24eeac3c4af054defcf27b183bbc84f543b01"
+    },
+    "weather_era5_8664.csv": {
+      "bytes": 3785150,
+      "rows": 66264,
+      "sha256": "c2a85650d1cdb04eb6235b854dc6ff83ad78e68fedc7cd9ef424e9588917d320"
+    },
+    "weather_forecast_4568423.csv": {
+      "bytes": 3565867,
+      "rows": 24792,
+      "sha256": "504056a06d1c296f04774342f1df2a404e154fce52ef32eb2d3ae35709d57470"
+    },
+    "weather_forecast_8664.csv": {
+      "bytes": 3565959,
+      "rows": 24792,
+      "sha256": "b94d354f0d393c3eb34721bdb3d12fba05a9984cd25812edf4ad2c1ff8a98106"
+    }
+  },
+  "generated_utc": "2026-12-01T22:49:08Z",
+  "git_commit": "unknown",
+  "memory_gb": null,
+  "packages": {
+    "fastapi": "0.165.0",
+    "lightgbm": "4.7.0",
+    "mlflow": "3.18.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scipy": "1.18.1"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.12.15",
+  "rows": {
+    "sentinel_dim_location.csv": 2,
+    "sentinel_fact_hourly.csv": 48291,
+    "sentinel_mart_daily.csv": 2438,
+    "sentinel_publication_status.csv": 2438
+  },
+  "seed": null,
+  "sentinel_aq_git_commit": "9b3460aa3734f8d891e6b14536783a7bd37a7c55"
+}

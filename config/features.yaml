@@ -1,0 +1,34 @@
+# Feature definitions. Change anything here -> bump `version`; the feature-set hash
+# (config + input data hashes) is stored with every model and every result.
+version: 1
+# Fixed daily issue times, local hour (Asia/Karachi). Evaluation uses only these.
+issue_hours_local: [6, 18]
+# The next-day daily mean is issued once a day at this local hour.
+daily_issue_hour_local: 18
+horizons_h: [1, 6, 12, 24, 48, 72]
+daily_target: nextday         # mean of the next local calendar day, published complete
+# Observations newer than (issue time - latency) are never read. 0 = a real-time feed.
+# 72 is the measured median arrival lag of the OpenAQ archive files used by Sentinel-AQ
+# for Model Town; it is used in the latency sensitivity experiment only.
+obs_latency_h: 0
+pm_lags_h: [0, 1, 2, 3, 6, 12, 23, 24, 25, 47, 48, 71, 72, 167, 168]
+pm_windows_h: [3, 6, 12, 24, 48, 72, 168]
+min_window_fraction: 0.5      # a rolling statistic needs this share of its hours present
+weather:
+  variables: [temperature_2m, relative_humidity_2m, dew_point_2m, precipitation,
+              surface_pressure, wind_speed_10m, wind_direction_10m]
+  oracle_extra_variables: [boundary_layer_height]   # not offered as a past forecast
+  forecast_model: gfs_seamless
+  # First valid time for which every variable exists for previous_day1..4 (probed
+  # 2026-12-02: 2024-01-22T12:00Z). Before this, training rows use ERA5 as a stand-in
+  # ("perfect prog"); evaluation rows may never use the stand-in (enforced in code).
+  forecast_archive_start: "2024-01-23T00:00:00Z"
+  # A forecast made N*24 h before the valid time is used for horizon h. N is chosen so
+  # the forecast was made before the issue time: N = floor(h/24) + 1.
+  daily_target_previous_day: 3
+feature_sets:
+  pm_only:    {weather: none}
+  wx_fc:      {weather: forecast}          # main result: available at issue time
+  wx_oracle:  {weather: oracle}            # UPPER BOUND ONLY: observed (ERA5) weather
+  wx_oracle_blh: {weather: oracle_blh}     # UPPER BOUND ONLY: oracle + boundary layer
+main_feature_set: wx_fc

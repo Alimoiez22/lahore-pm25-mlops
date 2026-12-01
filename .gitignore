@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.env
+# Real data is not committed (see docs/DATA_CARD.md). The manifest with hashes is.
+data/raw/
+data/processed/
+data/runtime/
+mlflow.db
+mlruns/
+mlartifacts/
+runtime/
+*.log
+experiments/results/predictions/

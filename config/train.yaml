@@ -1,0 +1,43 @@
+version: 1
+seed: 20261202
+quantiles: [0.1, 0.5, 0.9]
+splits:
+  # Development period: rolling-origin folds for model choice. Test: touched once.
+  "8664":
+    dev_start: "2019-05-23"
+    dev_end: "2024-01-31"
+    test_start: "2024-02-01"
+    test_end: "2025-02-18"
+    # Each fold validates on [start, next start) and trains on everything before start.
+    fold_starts: ["2022-02-01", "2022-08-01", "2023-02-01", "2023-08-01"]
+    fold_end: "2024-02-01"
+  "4568423":
+    dev_start: "2025-05-30"
+    dev_end: "2026-03-31"
+    test_start: "2026-04-01"
+    test_end: "2026-11-14"
+    fold_starts: ["2025-12-01", "2026-02-01"]
+    fold_end: "2026-04-01"
+# Candidates tried on the validation folds only (pm_only features), per target.
+# The candidate with the lowest mean validation MAE is used for every feature set.
+tuning:
+  n_candidates: 12
+  space:
+    transform: [none, log1p]
+    num_leaves: [7, 15, 31]
+    learning_rate: [0.02, 0.05]
+    n_estimators: [200, 400, 800]
+    min_child_samples: [20, 50, 100]
+    feature_fraction: [0.7, 0.9]
+    lambda_l2: [0.0, 5.0]
+fixed_params:
+  objective_point: l1          # MAE is the headline metric
+  bagging_fraction: 0.8
+  bagging_freq: 1
+  verbose: -1
+  num_threads: 4
+bootstrap:
+  n_resamples: 1000
+  block_days: 7                # moving block bootstrap over issue days
+  ci_level: 0.95
+smog_season_months: [10, 11, 12, 1, 2]   # Oct-Feb, see docs/PROBLEM.md

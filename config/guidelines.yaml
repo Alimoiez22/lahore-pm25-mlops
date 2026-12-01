@@ -1,0 +1,9 @@
+# WHO Global Air Quality Guidelines 2021 (ISBN 9789240034228), PM2.5.
+# The 24-hour level is a 99th-percentile statement (3 to 4 exceedance days a year).
+source: "WHO Global Air Quality Guidelines (2021), ISBN 9789240034228"
+pm25_24h_guideline_ugm3: 15.0
+pm25_annual_guideline_ugm3: 5.0
+# Extra analysis thresholds for the daily mean. These are NOT WHO guideline values.
+# They are chosen for this project because almost every Lahore day is above 15, so the
+# guideline alone gives a trivial classification problem. See DECISIONS D12.
+analysis_thresholds_ugm3: [15.0, 75.0, 150.0]

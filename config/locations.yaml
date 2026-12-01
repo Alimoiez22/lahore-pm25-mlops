@@ -1,0 +1,25 @@
+# Study locations. Ids are OpenAQ location ids, as used by Sentinel-AQ.
+# Coordinates and names come from Sentinel-AQ's wh.dim_location (data/raw export).
+version: 1
+timezone: Asia/Karachi      # UTC+5 all year (Pakistan has no daylight saving time)
+utc_offset_hours: 5
+locations:
+  - id: 8664
+    name: "US Diplomatic Post: Lahore"
+    role: primary             # reference-grade monitor; the headline results use it
+    instrument: reference monitor
+    provider: StateAir Lahore (AirNow / US Department of State), on OpenAQ
+    licence: not stated on OpenAQ
+    latitude: 31.560078
+    longitude: 74.33589
+  - id: 4568423
+    name: "Model Town"
+    role: secondary           # uncorrected low-cost sensor; reported separately
+    instrument: AirGradient Open Air (low-cost optical sensor, uncorrected)
+    provider: AirGradient, on OpenAQ
+    licence: CC BY 4.0
+    latitude: 31.491676
+    longitude: 74.313288
+# Publication statuses of Sentinel-AQ whose hours may be used for training and scoring.
+# Hours of days with any other status are masked (set to missing). See DECISIONS D03.
+usable_statuses: [complete, revised]
