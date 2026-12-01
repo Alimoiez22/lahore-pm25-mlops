@@ -122,7 +122,7 @@ def monitoring_report(
         labels_until,
     )
     path = out_dir / f"{stem}.md"
-    path.write_text(report, encoding="utf-8")
+    path.write_text(report, encoding="utf-8", newline="\n")
     if proposal.propose_retraining:
         audit.record(
             settings.audit_log,

@@ -258,7 +258,7 @@ def data_card() -> str:
         "- The reference monitor's licence is not stated on OpenAQ, so no real data is "
         "committed to this repository. AirNow describes such data as not fully verified.",
         "- The Model Town sensor is a low-cost optical sensor and is not corrected.",
-        "- ERA5 and the forecast model are grid values (about 25 km and about 13 km), not "
+        "- ERA5 (0.25 degree) and the forecast model are grid values, not "
         "station measurements.",
         "- The fixture in `data/fixtures` is synthetic.",
         "",

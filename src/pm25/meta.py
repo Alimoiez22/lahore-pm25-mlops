@@ -94,4 +94,5 @@ def run_metadata(seed: int | None = None, **extra: Any) -> dict[str, Any]:
 def write_json(path: Path, obj: Any) -> None:
     """Write JSON with a stable layout."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, sort_keys=True, default=str) + "\n", encoding="utf-8")
+    text = json.dumps(obj, indent=2, sort_keys=True, default=str) + "\n"
+    path.write_text(text, encoding="utf-8", newline="\n")

@@ -216,7 +216,7 @@ def _log_test_touch(cfg: Config, paths: Paths, note: str) -> None:
         "config_hash": cfg.hash(),
         "note": note,
     }
-    with paths.result("test_touch_log.jsonl").open("a", encoding="utf-8") as fh:
+    with paths.result("test_touch_log.jsonl").open("a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(line, sort_keys=True) + "\n")
 
 

@@ -51,7 +51,7 @@ def record(
         "details": details,
     }
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as fh:
+    with path.open("a", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(event, sort_keys=True, default=str) + "\n")
     return event
 
