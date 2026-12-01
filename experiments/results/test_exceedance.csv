@@ -1,0 +1,49 @@
+location_id,threshold_ugm3,is_who_24h_guideline,method,n,observed_exceedances,tp,fp,fn,tn,precision,recall
+8664,15,True,B1 persistence,240,240,240,0,0,0,1,1
+8664,15,True,B2 seasonal naive (yesterday),240,240,240,0,0,0,1,1
+8664,15,True,B2 seasonal naive (last week),240,240,240,0,0,0,1,1
+8664,15,True,B3 climatology,240,240,240,0,0,0,1,1
+8664,15,True,"LightGBM, PM2.5 and calendar only",240,240,240,0,0,0,1,1
+8664,15,True,LightGBM + forecast weather (available at issue time),240,240,240,0,0,0,1,1
+8664,15,True,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",240,240,240,0,0,0,1,1
+8664,15,True,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",240,240,240,0,0,0,1,1
+8664,75,False,B1 persistence,240,170,158,15,12,55,0.913295,0.929412
+8664,75,False,B2 seasonal naive (yesterday),240,170,154,18,16,52,0.895349,0.905882
+8664,75,False,B2 seasonal naive (last week),240,170,154,16,16,54,0.905882,0.905882
+8664,75,False,B3 climatology,240,170,155,9,15,61,0.945122,0.911765
+8664,75,False,"LightGBM, PM2.5 and calendar only",240,170,156,7,14,63,0.957055,0.917647
+8664,75,False,LightGBM + forecast weather (available at issue time),240,170,155,10,15,60,0.939394,0.911765
+8664,75,False,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",240,170,157,6,13,64,0.96319,0.923529
+8664,75,False,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",240,170,159,8,11,62,0.952096,0.935294
+8664,150,False,B1 persistence,240,109,91,14,18,117,0.866667,0.834862
+8664,150,False,B2 seasonal naive (yesterday),240,109,93,14,16,117,0.869159,0.853211
+8664,150,False,B2 seasonal naive (last week),240,109,89,16,20,115,0.847619,0.816514
+8664,150,False,B3 climatology,240,109,81,9,28,122,0.9,0.743119
+8664,150,False,"LightGBM, PM2.5 and calendar only",240,109,102,11,7,120,0.902655,0.93578
+8664,150,False,LightGBM + forecast weather (available at issue time),240,109,95,8,14,123,0.92233,0.87156
+8664,150,False,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",240,109,100,9,9,122,0.917431,0.917431
+8664,150,False,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",240,109,102,9,7,122,0.918919,0.93578
+4568423,15,True,B1 persistence,183,183,183,0,0,0,1,1
+4568423,15,True,B2 seasonal naive (yesterday),183,183,183,0,0,0,1,1
+4568423,15,True,B2 seasonal naive (last week),183,183,182,0,1,0,1,0.994536
+4568423,15,True,B3 climatology,183,183,183,0,0,0,1,1
+4568423,15,True,"LightGBM, PM2.5 and calendar only",183,183,183,0,0,0,1,1
+4568423,15,True,LightGBM + forecast weather (available at issue time),183,183,183,0,0,0,1,1
+4568423,15,True,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",183,183,183,0,0,0,1,1
+4568423,15,True,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",183,183,183,0,0,0,1,1
+4568423,75,False,B1 persistence,183,41,28,12,13,130,0.7,0.682927
+4568423,75,False,B2 seasonal naive (yesterday),183,41,24,16,17,126,0.6,0.585366
+4568423,75,False,B2 seasonal naive (last week),183,41,17,16,24,126,0.515152,0.414634
+4568423,75,False,B3 climatology,183,41,32,54,9,88,0.372093,0.780488
+4568423,75,False,"LightGBM, PM2.5 and calendar only",183,41,26,13,15,129,0.666667,0.634146
+4568423,75,False,LightGBM + forecast weather (available at issue time),183,41,30,8,11,134,0.789474,0.731707
+4568423,75,False,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",183,41,28,13,13,129,0.682927,0.682927
+4568423,75,False,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",183,41,28,12,13,130,0.7,0.682927
+4568423,150,False,B1 persistence,183,12,9,3,3,168,0.75,0.75
+4568423,150,False,B2 seasonal naive (yesterday),183,12,9,3,3,168,0.75,0.75
+4568423,150,False,B2 seasonal naive (last week),183,12,5,2,7,169,0.714286,0.416667
+4568423,150,False,B3 climatology,183,12,11,3,1,168,0.785714,0.916667
+4568423,150,False,"LightGBM, PM2.5 and calendar only",183,12,11,9,1,162,0.55,0.916667
+4568423,150,False,LightGBM + forecast weather (available at issue time),183,12,11,6,1,165,0.647059,0.916667
+4568423,150,False,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",183,12,11,7,1,164,0.611111,0.916667
+4568423,150,False,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",183,12,11,6,1,165,0.647059,0.916667

@@ -340,12 +340,15 @@ def replay_alarm_table() -> str:
             [
                 r["replay"],
                 r["window_start"],
+                num(int(r["n_issue_rows"])),
                 num(int(r["n_labelled"])),
                 num(r[mae_col]),
-                num(r["champion_reference_mae"]),
                 num(r[mae_col.replace("mae_", "skill_vs_persistence_")], 3),
                 num(r.get("same_season__share_features_psi_alarm"), 2),
+                num(r.get("same_season__share_features_ks_alarm"), 2),
                 num(r.get("recent_year__share_features_psi_alarm"), 2),
+                num(r.get("recent_year__share_features_ks_alarm"), 2),
+                str(r["policy_reference_scheme"]),
                 num(bool(r["drift_alarm"])),
                 num(bool(r["performance_alarm"])),
             ]
@@ -354,14 +357,41 @@ def replay_alarm_table() -> str:
         [
             "replay",
             "window start",
-            "labelled n",
+            "window rows",
+            "labelled rows",
             "MAE 24 h",
-            "reference MAE",
             "skill vs B1",
-            "share of features with PSI >= 0.2 (same-season ref.)",
-            "same share (recent-year ref.)",
+            "PSI share, same-season ref.",
+            "KS share, same-season ref.",
+            "PSI share, recent-year ref.",
+            "KS share, recent-year ref.",
+            "reference used by the policy",
             "drift alarm",
             "performance alarm",
+        ],
+        rows,
+    )
+
+
+def psi_null_table() -> str:
+    t = read("psi_null_simulation.csv")
+    rows = [
+        [
+            num(int(r["n_reference"])),
+            num(int(r["n_window"])),
+            num(r["mean_psi_no_shift"], 3),
+            num(r["p95_psi_no_shift"], 3),
+            num(r["share_at_or_above_alarm"], 3),
+        ]
+        for _, r in t.iterrows()
+    ]
+    return md_table(
+        [
+            "reference rows",
+            "window rows",
+            "mean PSI with no shift",
+            "95th percentile",
+            "share of draws at or above the alarm level 0.2",
         ],
         rows,
     )
@@ -441,9 +471,11 @@ def importance_table(loc: int, target: str = "h24", k: int = 10) -> str:
 
 def provenance(stage: str) -> str:
     meta = read_json(f"metadata_{stage}.json")
+    commit = str(meta["git_commit"])
+    dirty = " with uncommitted changes" if commit.endswith("-dirty") else ""
     return (
         f"Stage `{stage}`: generated {meta['generated_utc']}, git commit "
-        f"`{str(meta['git_commit'])[:12]}`, config hash `{meta['config_hash']}`, seed "
+        f"`{commit[:12]}`{dirty}, config hash `{meta['config_hash']}`, seed "
         f"{meta['seed']}, Python {meta['python']}, LightGBM {meta['packages']['lightgbm']}, "
         f"{meta['cpu_count']} logical CPUs, {num(meta['memory_gb'])} GB RAM."
     )

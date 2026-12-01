@@ -56,6 +56,14 @@ Plain statements of what this project does not show. Numbers are in `docs/RESULT
     "the alarm came before the degradation" rest on very few events.
 19. **Thresholds are rules of thumb.** PSI 0.2 and the others were not tuned and are not
     claimed to be optimal.
+19a. **The drift alarm did not discriminate.** It fired in every window with enough rows.
+    A simulation made after the replay (`psi_null_simulation.csv`) shows that with about
+    50 rows per window and 10 bins, PSI reaches 0.2 in about half of the draws when
+    nothing has changed. The monitored sample (two issue times a day for 30 days) is too
+    small for this statistic at this threshold. The thresholds were left as they were,
+    because changing them after seeing the replay would not be an honest test. RQ3 is
+    therefore answered only in part: the retraining policies were measured, but "drift
+    detection before labels arrive" was not shown to work.
 20. **The replay does not go through the MLflow registry.** It uses the same comparison
     function and writes the same audit events, but keeps models in memory. The registry
     path is exercised by `make demo`, `make train`, `make promote` and the tests.
@@ -78,6 +86,12 @@ Plain statements of what this project does not show. Numbers are in `docs/RESULT
     until he has reviewed them.
 26. **Citations were checked by an automated step.** Several are marked "record only" in
     `docs/RESEARCH.md`: their text was not read.
+26a. **The replay stage ran with one uncommitted change in the working tree**: a caption
+    in `experiments/analysis/make_readme_tables.py`. No file under `src/` or `config/`
+    differed from the recorded commit. `metadata_replay.json` shows the commit with the
+    suffix `-dirty` for this reason. The tune stage carries the same suffix: it ran while
+    tests, formatting changes and a rename (`test_fold` to `final_fold`) were not yet
+    committed. It was not rerun afterwards.
 27. **The AI assistant saw results while writing code.** The test period was not used to
     choose features, hyperparameters or thresholds. `test_touch_log.jsonl` lists every
     run that scored it.

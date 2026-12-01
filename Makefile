@@ -7,7 +7,7 @@ SENTINEL_REPO ?= ../sentinel-aq
 export OMP_NUM_THREADS ?= 2
 
 .PHONY: help setup fixtures extract weather manifest lint fmt typecheck test demo \
-        experiment tune-cv final-test replay figures tables cards docs train compare promote \
+        experiment tune-cv final-test replay figures tables cards docs psi-null train compare promote \
         forecast monitor serve mlflow-ui docker-build docker-demo docker-down clean
 
 ## help: list the targets
@@ -76,7 +76,7 @@ replay:
 	$(UV) pm25 experiment --stage replay
 
 ## docs: figures, README tables, model card and data card from the results files
-docs: figures cards tables
+docs: psi-null figures cards tables
 
 figures:
 	$(UV) python experiments/analysis/make_figures.py
@@ -133,3 +133,7 @@ docker-down:
 ## clean: remove local runtime files of the fixture (never touches data/raw)
 clean:
 	rm -rf runtime/fixture .pytest_cache .mypy_cache .ruff_cache
+
+## psi-null: post hoc check of PSI on small samples (see LIMITATIONS 19a)
+psi-null:
+	$(UV) python experiments/analysis/psi_null_check.py

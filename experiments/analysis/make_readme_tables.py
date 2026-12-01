@@ -114,7 +114,9 @@ def results_document() -> str:
             "",
             t.exceedance_table(loc),
             "",
-            "Observations arriving late (source: `latency_metrics.csv`):",
+            "Observations arriving late (source: `latency_metrics.csv`). The delayed run is "
+            "scored on its own set of forecasts (the rows where 72-hour-old inputs and "
+            "baselines exist), so the two runs are not paired:",
             "",
             t.latency_table(loc),
             "",
@@ -141,6 +143,17 @@ def results_document() -> str:
         f"{cfg.monitoring.label_delay_days} days later):",
         "",
         t.replay_alarm_table(),
+        "",
+        "PSI share and KS share are the shares of monitored features with a PSI of at "
+        "least 0.2 and with a KS p-value below 0.01. 'not measured' means the window or the "
+        "reference had fewer than 20 rows.",
+        "",
+        "Post hoc check, made after the replay was read (source: `psi_null_simulation.csv`, "
+        "script `experiments/analysis/psi_null_check.py`): PSI between two samples drawn "
+        "from the same distribution, for sample sizes like those above and for larger ones. "
+        "No threshold was changed because of it.",
+        "",
+        t.psi_null_table(),
         "",
         "What the guarded policy did:",
         "",

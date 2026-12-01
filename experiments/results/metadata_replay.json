@@ -1,0 +1,22 @@
+{
+  "config_hash": "45e98f9847d2b7f9",
+  "cpu_count": 8,
+  "generated_utc": "2026-12-01T23:43:19Z",
+  "git_commit": "842c6add873eacdfd29469ef642216a46f34ea4b-dirty",
+  "memory_gb": null,
+  "packages": {
+    "fastapi": "0.165.0",
+    "lightgbm": "4.7.0",
+    "mlflow": "3.18.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "pydantic": "2.14.4",
+    "scipy": "1.18.1"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "python": "3.12.15",
+  "seed": 20261202,
+  "stage": "replay"
+}

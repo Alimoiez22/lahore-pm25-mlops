@@ -1,0 +1,113 @@
+location_id,target,comparison,a,b,n,mae_a,mae_b,mae_difference_a_minus_b,difference_lo,difference_hi
+8664,h1,main model vs B1 persistence,yhat__wx_fc,b1_persistence,469,22.4314,22.8294,-0.398026,-2.96611,2.07533
+8664,h1,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,469,22.4314,65.7761,-43.3447,-52.8174,-35.0954
+8664,h1,main model vs B3 climatology,yhat__wx_fc,b3_climatology,469,22.4314,64.428,-41.9966,-52.953,-31.724
+8664,h1,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,469,21.095,22.8294,-1.73446,-3.53791,0.0378014
+8664,h1,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,469,22.4314,21.095,1.33644,0.0924207,2.88526
+8664,h1,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,469,20.8968,22.4314,-1.53455,-2.85751,-0.501177
+8664,h1,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,469,20.8968,21.095,-0.198114,-0.55974,0.181669
+8664,h1,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,469,20.7887,20.8968,-0.108189,-0.591078,0.350215
+8664,h6,main model vs B1 persistence,yhat__wx_fc,b1_persistence,443,56.4759,83.4853,-27.0094,-38.7085,-15.6322
+8664,h6,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,443,56.4759,61.3296,-4.85368,-13.8574,4.15522
+8664,h6,main model vs B3 climatology,yhat__wx_fc,b3_climatology,443,56.4759,65.1542,-8.67834,-17.7346,-1.33988
+8664,h6,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,443,47.2203,83.4853,-36.265,-45.8444,-27.6346
+8664,h6,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,443,56.4759,47.2203,9.25556,3.13495,16.8836
+8664,h6,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,443,47.1623,56.4759,-9.31362,-16.4667,-3.67419
+8664,h6,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,443,47.1623,47.2203,-0.0580601,-2.32383,1.98407
+8664,h6,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,443,49.1019,47.1623,1.93959,-0.944165,4.9194
+8664,h12,main model vs B1 persistence,yhat__wx_fc,b1_persistence,429,55.6834,95.3054,-39.622,-52.9812,-26.0466
+8664,h12,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,429,55.6834,63.1189,-7.43549,-15.2639,2.38341
+8664,h12,main model vs B3 climatology,yhat__wx_fc,b3_climatology,429,55.6834,65.8749,-10.1915,-17.534,-4.30265
+8664,h12,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,429,53.7039,95.3054,-41.6015,-53.5745,-29.0981
+8664,h12,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,429,55.6834,53.7039,1.97951,-1.79962,6.41568
+8664,h12,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,429,51.0775,55.6834,-4.60586,-9.2889,-0.165747
+8664,h12,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,429,51.0775,53.7039,-2.62634,-4.13386,-1.07333
+8664,h12,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,429,51.7152,51.0775,0.637684,-0.938197,2.19043
+8664,h24,main model vs B1 persistence,yhat__wx_fc,b1_persistence,451,55.283,62.4435,-7.16048,-13.224,-0.44357
+8664,h24,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,451,55.283,62.4435,-7.16048,-13.224,-0.44357
+8664,h24,main model vs B3 climatology,yhat__wx_fc,b3_climatology,451,55.283,65.4833,-10.2003,-16.9153,-4.24393
+8664,h24,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,451,52.7489,62.4435,-9.69457,-14.2527,-5.03198
+8664,h24,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,451,55.283,52.7489,2.53409,-2.08512,7.93613
+8664,h24,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,451,51.0864,55.283,-4.19657,-8.259,-0.580452
+8664,h24,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,451,51.0864,52.7489,-1.66248,-3.96006,0.744055
+8664,h24,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,451,51.0402,51.0864,-0.0461584,-1.34073,1.33085
+8664,h48,main model vs B1 persistence,yhat__wx_fc,b1_persistence,446,65.6228,75.9395,-10.3167,-21.584,2.98395
+8664,h48,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,446,65.6228,75.9395,-10.3167,-21.584,2.98395
+8664,h48,main model vs B3 climatology,yhat__wx_fc,b3_climatology,446,65.6228,66.1546,-0.531865,-9.82301,8.95656
+8664,h48,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,446,67.5563,75.9395,-8.38315,-18.4524,2.75351
+8664,h48,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,446,65.6228,67.5563,-1.93355,-7.47122,3.2034
+8664,h48,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,446,57.2437,65.6228,-8.37901,-17.0504,-0.919767
+8664,h48,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,446,57.2437,67.5563,-10.3126,-15.7549,-5.45539
+8664,h48,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,446,57.6726,57.2437,0.428827,-1.48608,2.14935
+8664,h72,main model vs B1 persistence,yhat__wx_fc,b1_persistence,452,67.1705,78.1881,-11.0176,-20.698,-0.194926
+8664,h72,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,452,67.1705,78.1881,-11.0176,-20.698,-0.194926
+8664,h72,main model vs B3 climatology,yhat__wx_fc,b3_climatology,452,67.1705,65.3432,1.82727,-6.34944,10.2554
+8664,h72,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,452,65.5218,78.1881,-12.6662,-21.6694,-4.01148
+8664,h72,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,452,67.1705,65.5218,1.64865,-2.76504,5.78955
+8664,h72,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,452,57.0695,67.1705,-10.101,-16.8998,-4.07711
+8664,h72,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,452,57.0695,65.5218,-8.45236,-12.766,-4.57913
+8664,h72,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,452,59.1792,57.0695,2.10978,0.48765,3.67987
+8664,nextday,main model vs B1 persistence,yhat__wx_fc,b1_persistence,240,40.9825,44.5739,-3.59141,-12.9391,7.33118
+8664,nextday,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,240,40.9825,54.2583,-13.2758,-23.0532,-2.2877
+8664,nextday,main model vs B3 climatology,yhat__wx_fc,b3_climatology,240,40.9825,53.8382,-12.8558,-21.2354,-6.3242
+8664,nextday,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,240,40.6598,44.5739,-3.91404,-9.71091,2.7685
+8664,nextday,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,240,40.9825,40.6598,0.322633,-4.52206,5.79034
+8664,nextday,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,240,36.0079,40.9825,-4.97459,-10.1953,-0.0349042
+8664,nextday,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,240,36.0079,40.6598,-4.65196,-7.36955,-2.35851
+8664,nextday,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,240,36.8965,36.0079,0.8886,-1.21664,3.22892
+4568423,h1,main model vs B1 persistence,yhat__wx_fc,b1_persistence,368,6.97327,8.03995,-1.06667,-1.71824,-0.420313
+4568423,h1,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,368,6.97327,28.5049,-21.5316,-26.8138,-17.1792
+4568423,h1,main model vs B3 climatology,yhat__wx_fc,b3_climatology,368,6.97327,39.2916,-32.3184,-40.6335,-23.9357
+4568423,h1,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,368,7.16308,8.03995,-0.87687,-1.57181,-0.17973
+4568423,h1,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,368,6.97327,7.16308,-0.189805,-0.422245,0.0414553
+4568423,h1,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,368,7.22162,6.97327,0.248353,0.0747539,0.420356
+4568423,h1,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,368,7.22162,7.16308,0.0585485,-0.202283,0.324332
+4568423,h1,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,368,7.42076,7.22162,0.19914,-0.0957287,0.498638
+4568423,h6,main model vs B1 persistence,yhat__wx_fc,b1_persistence,348,18.9063,37.106,-18.1998,-25.2074,-12.3421
+4568423,h6,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,348,18.9063,22.8055,-3.89918,-5.77208,-2.01712
+4568423,h6,main model vs B3 climatology,yhat__wx_fc,b3_climatology,348,18.9063,36.3065,-17.4002,-25.4249,-10.5143
+4568423,h6,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,348,19.3759,37.106,-17.7301,-24.9442,-11.7276
+4568423,h6,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,348,18.9063,19.3759,-0.469629,-1.2393,0.340427
+4568423,h6,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,348,17.5495,18.9063,-1.35676,-2.57786,-0.15419
+4568423,h6,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,348,17.5495,19.3759,-1.82639,-2.92519,-0.926795
+4568423,h6,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,348,17.1275,17.5495,-0.422,-0.977975,0.0836094
+4568423,h12,main model vs B1 persistence,yhat__wx_fc,b1_persistence,357,21.9001,43.8591,-21.959,-30.9417,-14.5098
+4568423,h12,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,357,21.9001,26.6745,-4.77445,-6.4663,-3.03476
+4568423,h12,main model vs B3 climatology,yhat__wx_fc,b3_climatology,357,21.9001,36.3572,-14.4572,-21.9335,-7.58287
+4568423,h12,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,357,23.5821,43.8591,-20.277,-29.2729,-12.9204
+4568423,h12,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,357,21.9001,23.5821,-1.68203,-2.48731,-0.958149
+4568423,h12,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,357,21.0765,21.9001,-0.823605,-1.71619,0.00618844
+4568423,h12,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,357,21.0765,23.5821,-2.50564,-3.4476,-1.68141
+4568423,h12,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,357,21.1192,21.0765,0.0427333,-0.288122,0.364788
+4568423,h24,main model vs B1 persistence,yhat__wx_fc,b1_persistence,361,22.1434,26.5474,-4.40393,-7.25587,-1.86624
+4568423,h24,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,361,22.1434,26.5474,-4.40393,-7.25587,-1.86624
+4568423,h24,main model vs B3 climatology,yhat__wx_fc,b3_climatology,361,22.1434,35.9659,-13.8224,-21.5919,-6.75493
+4568423,h24,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,361,24.2403,26.5474,-2.3071,-4.73207,0.236431
+4568423,h24,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,361,22.1434,24.2403,-2.09682,-3.48128,-0.861049
+4568423,h24,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,361,20.8089,22.1434,-1.33458,-2.59076,-0.170005
+4568423,h24,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,361,20.8089,24.2403,-3.43141,-4.76544,-2.20475
+4568423,h24,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,361,20.6364,20.8089,-0.172408,-0.748824,0.284939
+4568423,h48,main model vs B1 persistence,yhat__wx_fc,b1_persistence,358,23.2648,30.3894,-7.1246,-9.09146,-5.17256
+4568423,h48,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,358,23.2648,30.3894,-7.1246,-9.09146,-5.17256
+4568423,h48,main model vs B3 climatology,yhat__wx_fc,b3_climatology,358,23.2648,35.3928,-12.128,-19.7862,-5.26629
+4568423,h48,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,358,25.7423,30.3894,-4.64707,-6.51087,-2.62037
+4568423,h48,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,358,23.2648,25.7423,-2.47754,-4.38201,-0.929292
+4568423,h48,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,358,21.9122,23.2648,-1.35263,-2.58562,-0.218434
+4568423,h48,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,358,21.9122,25.7423,-3.83017,-5.69774,-2.21214
+4568423,h48,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,358,22.336,21.9122,0.423878,-0.084736,0.996119
+4568423,h72,main model vs B1 persistence,yhat__wx_fc,b1_persistence,357,23.9831,30.6975,-6.71437,-8.40359,-5.08204
+4568423,h72,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,357,23.9831,30.6975,-6.71437,-8.40359,-5.08204
+4568423,h72,main model vs B3 climatology,yhat__wx_fc,b3_climatology,357,23.9831,35.6686,-11.6855,-19.8053,-4.64054
+4568423,h72,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,357,24.9308,30.6975,-5.76669,-7.52661,-4.05877
+4568423,h72,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,357,23.9831,24.9308,-0.94768,-1.85809,-0.0520439
+4568423,h72,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,357,21.5378,23.9831,-2.44529,-4.13495,-1.01994
+4568423,h72,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,357,21.5378,24.9308,-3.39297,-5.42232,-1.68021
+4568423,h72,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,357,21.7702,21.5378,0.232391,-0.437158,1.07105
+4568423,nextday,main model vs B1 persistence,yhat__wx_fc,b1_persistence,183,17.3552,17.9506,-0.595427,-2.5663,1.84242
+4568423,nextday,main model vs B2 (yesterday),yhat__wx_fc,b2_same_hour_yesterday,183,17.3552,22.0487,-4.69352,-6.87604,-2.38193
+4568423,nextday,main model vs B3 climatology,yhat__wx_fc,b3_climatology,183,17.3552,34.4495,-17.0943,-27.3589,-7.85592
+4568423,nextday,PM-only model vs B1 persistence,yhat__pm_only,b1_persistence,183,19.3953,17.9506,1.44468,-1.18982,4.91445
+4568423,nextday,forecast weather vs no weather,yhat__wx_fc,yhat__pm_only,183,17.3552,19.3953,-2.0401,-4.50977,-0.103853
+4568423,nextday,oracle weather (upper bound) vs forecast weather,yhat__wx_oracle,yhat__wx_fc,183,17.9265,17.3552,0.571364,-1.42725,3.00228
+4568423,nextday,oracle weather (upper bound) vs no weather,yhat__wx_oracle,yhat__pm_only,183,17.9265,19.3953,-1.46874,-2.9722,-0.0852778
+4568423,nextday,oracle + boundary layer vs oracle,yhat__wx_oracle_blh,yhat__wx_oracle,183,17.7201,17.9265,-0.206407,-0.682104,0.251359

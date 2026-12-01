@@ -1,0 +1,7 @@
+replay,location_id,policy,target,n,mae,mae_persistence,skill_vs_persistence,windows,windows_with_drift_alarm,windows_with_performance_alarm,windows_with_both,retrainings_or_promotions,mae_minus_static,mae_minus_static_lo,mae_minus_static_hi
+primary_test_year,8664,static,h24,451,54.9969,62.4435,0.119253,13,10,3,3,0,,,
+primary_test_year,8664,guarded,h24,451,54.467,62.4435,0.127739,13,10,2,2,3,-0.529918,-1.34435,0.180454
+primary_test_year,8664,scheduled,h24,451,55.1346,62.4435,0.117048,13,10,2,2,12,0.137662,-0.920711,1.32177
+model_town_first_smog_season,4568423,static,h24,675,73.9409,32.6768,-1.2628,14,14,10,10,0,,,
+model_town_first_smog_season,4568423,guarded,h24,675,43.5858,32.6768,-0.333846,14,14,6,6,7,-30.3551,-42.4742,-19.6791
+model_town_first_smog_season,4568423,scheduled,h24,675,35.2967,32.6768,-0.0801764,14,14,2,2,13,-38.6442,-52.8352,-24.6888

@@ -38,6 +38,12 @@ The tables below give the measured numbers. What they mean is for the author to 
 ## Data
 
 <!-- coverage:start -->
+Generated from `experiments/results/coverage_*.csv`.
+
+| station | period (UTC) | hours observed | hours usable | complete days | partial days | blocked days | revised days | mean PM2.5 of usable hours (µg/m³) |
+|---|---|---|---|---|---|---|---|---|
+| US Diplomatic Post: Lahore (8664) | 2019-05-22 to 2025-02-18 | 36,409 | 34,528 | 1,464 | 429 | 16 | 0 | 131.0 |
+| Model Town (4568423) | 2025-05-30 to 2026-11-14 | 11,882 | 11,495 | 489 | 40 | 0 | 0 | 94.1 |
 <!-- coverage:end -->
 
 - The two stations do not overlap in time. The reference monitor carries the headline
@@ -97,9 +103,63 @@ Full definitions: [docs/PROBLEM.md](docs/PROBLEM.md). Sources:
 
 All results: [docs/RESULTS.md](docs/RESULTS.md) (generated).
 
+### What the tables show (facts only, run of 2 December 2026)
+
+These sentences restate the generated tables below. They are not an interpretation.
+
+Reference monitor, test year:
+
+- At 1 hour the main model and persistence are not separated: the interval of the MAE
+  difference includes zero.
+- At 6, 12, 24 and 72 hours the main model has a lower MAE than persistence and the
+  interval excludes zero. At 48 hours and for the next-day mean the interval includes
+  zero.
+- At 48 and 72 hours climatology is as good as the main model: the interval of the
+  difference includes zero.
+- Forecast weather did not lower the MAE at any target. At 1 and 6 hours the model with
+  forecast weather was worse than the model without weather, with an interval that
+  excludes zero.
+- Oracle weather (upper bound) has a lower MAE than forecast weather at every target.
+  Against the model without weather, the oracle's interval excludes zero at 12, 48 and
+  72 hours and for the next-day mean.
+- Boundary-layer height on top of oracle weather did not lower the MAE at any target.
+- The P10 to P90 interval covers less than the nominal 80% at 48 hours by a wide margin
+  and more than 80% at 1 hour.
+
+Replay:
+
+- The drift alarm fired in every window that had enough rows to be scored (10 of 13
+  windows for the reference monitor, 14 of 14 for Model Town), with and without a
+  performance alarm. A check made afterwards shows why this alarm cannot separate
+  anything here: with about 50 rows per window, the PSI between two samples of the same
+  distribution reaches the alarm level in about half of the draws
+  ([docs/RESULTS.md](docs/RESULTS.md), section 6). The thresholds were not changed.
+- Reference monitor: neither retraining policy is separated from never retraining; both
+  intervals include zero.
+- Model Town, where the first model had seen only summer: both retraining policies have
+  a much lower MAE than never retraining, and both intervals exclude zero. Over the whole
+  replay none of the three policies beat persistence at 24 hours.
+
+Model Town test period and all other tables: [docs/RESULTS.md](docs/RESULTS.md).
+
 ### Test year, reference monitor
 
 <!-- results:start -->
+Generated from `experiments/results/test_metrics.csv` by `make tables`. Test period of US Diplomatic Post: Lahore (8664), 2024-02-01 to 2025-02-18. MAE in µg/m³ with a 95% block-bootstrap interval. All methods are scored on the same forecasts.
+
+| method | 1 h | 6 h | 12 h | 24 h | 48 h | 72 h | next-day mean |
+|---|---|---|---|---|---|---|---|
+| B1 persistence | 22.8 [18.5, 27.7] | 83.5 [68.9, 99.3] | 95.3 [77.0, 113.4] | 62.4 [51.9, 73.8] | 75.9 [62.4, 90.1] | 78.2 [63.5, 94.9] | 44.6 [34.6, 55.3] |
+| B2 same hour yesterday | 65.8 [53.9, 78.9] | 61.3 [48.0, 77.0] | 63.1 [52.0, 74.2] | 62.4 [51.9, 73.8] | 75.9 [62.4, 90.1] | 78.2 [63.5, 94.9] | 54.3 [42.4, 67.8] |
+| B2 same hour last week | 79.0 [63.0, 96.7] | 81.9 [63.1, 102.4] | 80.8 [66.3, 97.2] | 79.5 [65.6, 94.7] | 79.8 [65.7, 95.4] | 78.3 [64.7, 93.7] | 64.6 [49.3, 82.5] |
+| B3 climatology | 64.4 [50.8, 78.8] | 65.2 [50.3, 81.7] | 65.9 [51.9, 79.8] | 65.5 [51.9, 79.2] | 66.2 [53.3, 79.7] | 65.3 [51.9, 79.2] | 53.8 [38.9, 70.3] |
+| LightGBM, no weather | 21.1 [17.0, 25.7] | 47.2 [37.2, 59.1] | 53.7 [43.3, 64.7] | 52.7 [43.7, 62.1] | 67.6 [52.3, 83.8] | 65.5 [50.5, 81.9] | 40.7 [29.8, 53.1] |
+| LightGBM + forecast weather (main) | 22.4 [17.5, 28.1] | 56.5 [42.1, 75.1] | 55.7 [43.2, 70.0] | 55.3 [43.9, 67.9] | 65.6 [48.9, 84.1] | 67.2 [50.5, 85.6] | 41.0 [28.3, 56.5] |
+| LightGBM + oracle weather (upper bound) | 20.9 [16.7, 25.7] | 47.2 [37.0, 58.6] | 51.1 [41.1, 61.8] | 51.1 [41.6, 61.1] | 57.2 [45.7, 70.0] | 57.1 [44.8, 70.3] | 36.0 [26.0, 47.3] |
+| LightGBM + oracle weather + BLH (upper bound) | 20.8 [16.6, 25.5] | 49.1 [38.8, 61.3] | 51.7 [41.8, 62.1] | 51.0 [41.5, 61.2] | 57.7 [46.0, 71.1] | 59.2 [46.3, 73.4] | 36.9 [25.2, 49.9] |
+| scored forecasts (n) | 469 | 443 | 429 | 451 | 446 | 452 | 240 |
+
+Rows marked **upper bound** use observed (ERA5) weather at the target time. That information does not exist at issue time. They show how much better perfect weather forecasts could make the model, not what the model can do.
 <!-- results:end -->
 
 ![MAE by horizon](docs/figures/test_mae_by_horizon.png)
@@ -107,6 +167,18 @@ All results: [docs/RESULTS.md](docs/RESULTS.md) (generated).
 ### Paired differences (RQ1 and RQ2)
 
 <!-- paired:start -->
+Generated from `experiments/results/test_paired_differences.csv`. Negative = the first method has the lower MAE.
+
+| MAE difference (first minus second) | 1 h | 6 h | 12 h | 24 h | 48 h | 72 h | next-day mean |
+|---|---|---|---|---|---|---|---|
+| main model vs B1 persistence | -0.4 [-3.0, 2.1] | -27.0 [-38.7, -15.6] | -39.6 [-53.0, -26.0] | -7.2 [-13.2, -0.4] | -10.3 [-21.6, 3.0] | -11.0 [-20.7, -0.2] | -3.6 [-12.9, 7.3] |
+| main model vs B2 (yesterday) | -43.3 [-52.8, -35.1] | -4.9 [-13.9, 4.2] | -7.4 [-15.3, 2.4] | -7.2 [-13.2, -0.4] | -10.3 [-21.6, 3.0] | -11.0 [-20.7, -0.2] | -13.3 [-23.1, -2.3] |
+| main model vs B3 climatology | -42.0 [-53.0, -31.7] | -8.7 [-17.7, -1.3] | -10.2 [-17.5, -4.3] | -10.2 [-16.9, -4.2] | -0.5 [-9.8, 9.0] | 1.8 [-6.3, 10.3] | -12.9 [-21.2, -6.3] |
+| PM-only model vs B1 persistence | -1.7 [-3.5, 0.0] | -36.3 [-45.8, -27.6] | -41.6 [-53.6, -29.1] | -9.7 [-14.3, -5.0] | -8.4 [-18.5, 2.8] | -12.7 [-21.7, -4.0] | -3.9 [-9.7, 2.8] |
+| forecast weather vs no weather | 1.3 [0.1, 2.9] | 9.3 [3.1, 16.9] | 2.0 [-1.8, 6.4] | 2.5 [-2.1, 7.9] | -1.9 [-7.5, 3.2] | 1.6 [-2.8, 5.8] | 0.3 [-4.5, 5.8] |
+| oracle weather (upper bound) vs forecast weather | -1.5 [-2.9, -0.5] | -9.3 [-16.5, -3.7] | -4.6 [-9.3, -0.2] | -4.2 [-8.3, -0.6] | -8.4 [-17.1, -0.9] | -10.1 [-16.9, -4.1] | -5.0 [-10.2, -0.0] |
+| oracle weather (upper bound) vs no weather | -0.2 [-0.6, 0.2] | -0.1 [-2.3, 2.0] | -2.6 [-4.1, -1.1] | -1.7 [-4.0, 0.7] | -10.3 [-15.8, -5.5] | -8.5 [-12.8, -4.6] | -4.7 [-7.4, -2.4] |
+| oracle + boundary layer vs oracle | -0.1 [-0.6, 0.4] | 1.9 [-0.9, 4.9] | 0.6 [-0.9, 2.2] | -0.0 [-1.3, 1.3] | 0.4 [-1.5, 2.1] | 2.1 [0.5, 3.7] | 0.9 [-1.2, 3.2] |
 <!-- paired:end -->
 
 ![Skill by weather input](docs/figures/test_skill_by_weather.png)
@@ -114,15 +186,39 @@ All results: [docs/RESULTS.md](docs/RESULTS.md) (generated).
 ### Quantile forecasts of the main model
 
 <!-- quantiles:start -->
+Generated from `experiments/results/test_metrics.csv`.
+
+| target | coverage of P10 to P90 (nominal 0.80) | mean width (µg/m³) | pinball P10 | pinball P50 | pinball P90 |
+|---|---|---|---|---|---|
+| 1 h | 0.876 [0.848, 0.905] | 80.3 | 5.64 | 11.29 | 6.49 |
+| 6 h | 0.788 [0.739, 0.833] | 147.9 | 9.40 | 28.31 | 16.75 |
+| 12 h | 0.762 [0.716, 0.809] | 148.4 | 9.72 | 28.12 | 17.28 |
+| 24 h | 0.772 [0.730, 0.816] | 150.0 | 9.52 | 27.64 | 16.97 |
+| 48 h | 0.590 [0.533, 0.647] | 113.2 | 10.20 | 31.63 | 22.93 |
+| 72 h | 0.743 [0.687, 0.799] | 157.9 | 10.30 | 33.59 | 21.19 |
+| next-day mean | 0.792 [0.717, 0.858] | 110.7 | 8.11 | 20.49 | 14.67 |
 <!-- quantiles:end -->
 
 ### Simulated deployment (RQ3)
 
 Later months are replayed in 30-day windows. Drift is known at the end of a window,
 errors four days later. `static` never retrains; `guarded` retrains only after an alarm,
-a (simulated) approval and a won comparison; `scheduled` retrains every window.
+a (simulated) approval and a won comparison; `scheduled` retrains every window. The
+first model of a replay is trained without its last 28 days (the holdout of the
+comparison rule) and without quantile models, so its MAE differs slightly from the
+frozen test model above.
 
 <!-- replay:start -->
+Generated from `experiments/results/replay_summary.csv`.
+
+| replay | station | policy | n | MAE 24 h | B1 MAE | skill vs B1 | MAE minus static [95% CI] | model changes |
+|---|---|---|---|---|---|---|---|---|
+| primary_test_year | US Diplomatic Post: Lahore | static | 451 | 55.0 | 62.4 | 0.119 | reference | 0 |
+| primary_test_year | US Diplomatic Post: Lahore | guarded | 451 | 54.5 | 62.4 | 0.128 | -0.5 [-1.3, 0.2] | 3 |
+| primary_test_year | US Diplomatic Post: Lahore | scheduled | 451 | 55.1 | 62.4 | 0.117 | 0.1 [-0.9, 1.3] | 12 |
+| model_town_first_smog_season | Model Town | static | 675 | 73.9 | 32.7 | -1.263 | reference | 0 |
+| model_town_first_smog_season | Model Town | guarded | 675 | 43.6 | 32.7 | -0.334 | -30.4 [-42.5, -19.7] | 7 |
+| model_town_first_smog_season | Model Town | scheduled | 675 | 35.3 | 32.7 | -0.080 | -38.6 [-52.8, -24.7] | 13 |
 <!-- replay:end -->
 
 ![Replay](docs/figures/replay_mae_by_window.png)
@@ -224,6 +320,8 @@ The full list is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). The most importa
   forecasts start in 2024.
 - The replay is a simulation with a simulated approver and about a dozen decisions per
   station. For the reference monitor it runs over the test year.
+- The drift alarm as configured fired in almost every window and is not informative at
+  this window size.
 - The Docker image was not built and the Compose stack was not started on the build
   machine; only `docker compose config` was run.
 - Fire counts and PM10 are not used.
