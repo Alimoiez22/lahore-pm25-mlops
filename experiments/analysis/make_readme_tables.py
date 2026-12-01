@@ -32,6 +32,37 @@ def _touch_log() -> str:
     return md_table(["time (UTC)", "git commit", "config hash", "note"], rows)
 
 
+def _registry_log() -> str:
+    """Events of the real MLflow registry run (copied from runtime/real/audit_log.jsonl)."""
+    path = RESULTS / "registry_audit_log.jsonl"
+    if not path.exists():
+        return "not measured (no registry run was recorded)"
+    from common import md_table, num
+
+    rows = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        e = json.loads(line)
+        d = e["details"]
+        comparison = d.get("comparison", d)
+        ratio = comparison.get("mean_mae_ratio")
+        rows.append(
+            [
+                e["recorded_utc"],
+                e["action"],
+                e["actor"],
+                e["model"],
+                str(d.get("version", d.get("challenger_version", ""))),
+                num(ratio, 3) if isinstance(ratio, float) else "",
+                str(comparison.get("reference", "")),
+            ]
+        )
+    return md_table(
+        ["time (UTC)", "action", "actor", "model", "version", "mean MAE ratio", "against"], rows
+    )
+
+
 def results_document() -> str:
     cfg = config()
     primary = next(loc.id for loc in cfg.locations.locations if loc.role == "primary")
@@ -158,6 +189,15 @@ def results_document() -> str:
         "What the guarded policy did:",
         "",
         t.replay_actions_table(),
+        "",
+        "### Registry run on real data",
+        "",
+        "Source: `registry_audit_log.jsonl`, the audit log of `make train` and `make promote` "
+        "for the reference monitor (local MLflow store). The holdout of this comparison "
+        "(2024-01-04 to 2024-01-31) lies inside the development period; before 2024-01-23 "
+        "its weather inputs are the ERA5 stand-in.",
+        "",
+        _registry_log(),
         "",
         "## 7. How often the test period was scored",
         "",

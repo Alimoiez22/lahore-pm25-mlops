@@ -470,6 +470,15 @@ What the guarded policy did:
 | model_town_first_smog_season | 2026-08-27 | 2026-09-30 | drift alarm | challenger rejected (ratio 1.024) |
 | model_town_first_smog_season | 2026-09-26 | 2026-10-30 | drift alarm; MAE is 1.42 times the reference MAE | challenger promoted -> v8 (ratio 0.960) |
 
+### Registry run on real data
+
+Source: `registry_audit_log.jsonl`, the audit log of `make train` and `make promote` for the reference monitor (local MLflow store). The holdout of this comparison (2024-01-04 to 2024-01-31) lies inside the development period; before 2024-01-23 its weather inputs are the ERA5 stand-in.
+
+| time (UTC) | action | actor | model | version | mean MAE ratio | against |
+|---|---|---|---|---|---|---|
+| 2026-12-01T23:48:24Z | register_challenger | pm25 train | pm25-lahore-8664 | 1 |  |  |
+| 2026-12-01T23:48:39Z | promote | Claude Code (author away on 2026-12-02; to be reviewed by the author) | pm25-lahore-8664 | 1 | 0.790 | B1 persistence |
+
 ## 7. How often the test period was scored
 
 Source: `test_touch_log.jsonl` (one line per run of the test or latency stage).
