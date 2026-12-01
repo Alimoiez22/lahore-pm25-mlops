@@ -62,7 +62,9 @@ def holdout_mae(
             fr = frames[target]
             rows = fr[(fr.index >= start) & (fr["target_time"] < end)]
         else:
-            rows = evaluation_rows(build(station, cfg, target, bundle.feature_set), start, end, mode)
+            rows = evaluation_rows(
+                build(station, cfg, target, bundle.feature_set), start, end, mode
+            )
         if rows.empty:
             continue
         y = rows["y"].to_numpy(dtype="float64")
@@ -86,15 +88,25 @@ def compare(
 
     def refused(reason: str) -> Comparison:
         return Comparison(
-            holdout_start.isoformat(), holdout_end.isoformat(), {}, {}, {}, "none",
-            float("nan"), required, False, reason,
+            holdout_start.isoformat(),
+            holdout_end.isoformat(),
+            {},
+            {},
+            {},
+            "none",
+            float("nan"),
+            required,
+            False,
+            reason,
         )
 
     if pd.Timestamp(challenger.train_end) > holdout_start:
         return refused("refused: the challenger was trained on the holdout")
     if champion is not None and pd.Timestamp(champion.train_end) > holdout_start:
         return refused("refused: the champion was trained on part of the holdout")
-    mae_c, mae_b1, n_rows = holdout_mae(challenger, station, cfg, holdout_start, holdout_end, frames)
+    mae_c, mae_b1, n_rows = holdout_mae(
+        challenger, station, cfg, holdout_start, holdout_end, frames
+    )
     if not mae_c:
         return refused("refused: the holdout has no scored rows")
     if champion is None:
@@ -112,7 +124,14 @@ def compare(
         f"needs <= {required:.4f}: {'passes' if wins else 'fails'}"
     )
     return Comparison(
-        holdout_start.isoformat(), holdout_end.isoformat(), n_rows,
-        {t: mae_c[t] for t in shared}, {t: ref[t] for t in shared}, ref_name,
-        ratio, required, wins, reason,
+        holdout_start.isoformat(),
+        holdout_end.isoformat(),
+        n_rows,
+        {t: mae_c[t] for t in shared},
+        {t: ref[t] for t in shared},
+        ref_name,
+        ratio,
+        required,
+        wins,
+        reason,
     )

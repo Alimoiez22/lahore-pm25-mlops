@@ -50,9 +50,11 @@ def git_commit(repo: Path | None = None) -> str:
 def _memory_gb() -> float | None:
     """Physical memory in GB, or None when it cannot be read."""
     try:
-        if hasattr(os, "sysconf") and "SC_PHYS_PAGES" in os.sysconf_names:
-            return round(os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE") / 2**30, 1)
-        out = subprocess.run(  # noqa: S603
+        sysconf = getattr(os, "sysconf", None)
+        if sysconf is not None and "SC_PHYS_PAGES" in getattr(os, "sysconf_names", {}):
+            total = float(sysconf("SC_PHYS_PAGES")) * float(sysconf("SC_PAGE_SIZE"))
+            return round(total / 2**30, 1)
+        out = subprocess.run(
             ["wmic", "ComputerSystem", "get", "TotalPhysicalMemory", "/value"],  # noqa: S607
             capture_output=True,
             text=True,

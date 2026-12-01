@@ -58,8 +58,20 @@ def write(
     now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = [
         (
-            now, source, f.location_id, _iso(f.issue_time), f.target, _iso(f.target_time),
-            f.status, f.reason, f.yhat, f.q10, f.q50, f.q90, model_name, model_version,
+            now,
+            source,
+            f.location_id,
+            _iso(f.issue_time),
+            f.target,
+            _iso(f.target_time),
+            f.status,
+            f.reason,
+            f.yhat,
+            f.q10,
+            f.q50,
+            f.q90,
+            model_name,
+            model_version,
             feature_set,
         )
         for f in forecasts

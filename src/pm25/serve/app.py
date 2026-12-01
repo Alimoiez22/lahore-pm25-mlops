@@ -173,9 +173,7 @@ def create_app(state: AppState | None = None) -> FastAPI:
             when = pd.Timestamp(issue_time)
             when = when.tz_localize("UTC") if when.tzinfo is None else when.tz_convert("UTC")
             if when != when.floor("h") or when not in s.station.hourly.index:
-                raise HTTPException(
-                    422, "issue_time must be a full hour inside the available data"
-                )
+                raise HTTPException(422, "issue_time must be a full hour inside the available data")
         result = make_forecast(s.bundle, s.station, current.cfg, horizon, when)
         name = reg.model_name(location_id)
         store.write(
@@ -195,14 +193,14 @@ def create_app(state: AppState | None = None) -> FastAPI:
             horizon=horizon,
             issue_time=result.issue_time.to_pydatetime(),
             target_time=result.target_time.to_pydatetime(),
-            status=result.status,  # type: ignore[arg-type]
+            status=result.status,  # type: ignore[arg-type,unused-ignore]
             reason=result.reason,
             forecast=result.yhat,
             q10=result.q10,
             q50=result.q50,
             q90=result.q90,
             input_day_publication_status=result.input_day_status,
-            exceedance=result.exceedance,  # type: ignore[arg-type]
+            exceedance=result.exceedance,  # type: ignore[arg-type,unused-ignore]
             model_name=name,
             model_version=s.version,
         )

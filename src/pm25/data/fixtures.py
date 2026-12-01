@@ -46,7 +46,7 @@ def _ar1(rng: np.random.Generator, n: int, rho: float, sigma: float) -> np.ndarr
 
 def _weather(rng: np.random.Generator, grid: pd.DatetimeIndex) -> pd.DataFrame:
     n = len(grid)
-    doy = grid.dayofyear.to_numpy()
+    doy = grid.day_of_year.to_numpy()
     hour = (grid.hour.to_numpy() + UTC_OFFSET) % 24
     temp = (
         24
@@ -63,12 +63,14 @@ def _weather(rng: np.random.Generator, grid: pd.DatetimeIndex) -> pd.DataFrame:
             "relative_humidity_2m": rh,
             "dew_point_2m": temp - (100 - rh) / 5,
             "precipitation": np.where(rng.random(n) < 0.02, rng.gamma(1.5, 1.5, n), 0.0),
-            "surface_pressure": 985 + 6 * np.cos(2 * np.pi * (doy - 15) / 365)
+            "surface_pressure": 985
+            + 6 * np.cos(2 * np.pi * (doy - 15) / 365)
             + _ar1(rng, n, 0.98, 0.3),
             "wind_speed_10m": wind,
             "wind_direction_10m": (200 + 60 * _ar1(rng, n, 0.97, 0.3)) % 360,
             "boundary_layer_height": np.clip(
-                300 + 900 * np.clip(np.sin(2 * np.pi * (hour - 7) / 24), 0, None) + 40 * wind, 30,
+                300 + 900 * np.clip(np.sin(2 * np.pi * (hour - 7) / 24), 0, None) + 40 * wind,
+                30,
                 None,
             ),
         }
@@ -80,7 +82,7 @@ def _weather(rng: np.random.Generator, grid: pd.DatetimeIndex) -> pd.DataFrame:
 
 def _pm25(rng: np.random.Generator, grid: pd.DatetimeIndex, wx: pd.DataFrame) -> np.ndarray:
     n = len(grid)
-    doy = grid.dayofyear.to_numpy()
+    doy = grid.day_of_year.to_numpy()
     hour = (grid.hour.to_numpy() + UTC_OFFSET) % 24
     season = 55 + 95 * np.cos(np.pi * (doy - 355) / 365) ** 2
     daily = 1 + 0.25 * np.cos(2 * np.pi * (hour - 23) / 24)
@@ -122,15 +124,16 @@ def make_fixture(out_dir: Path, seed: int = 4) -> None:
 
     hours = pd.Series(present.astype(int)).groupby(days.to_numpy()).sum()
     means = pd.Series(np.where(present, pm, np.nan)).groupby(days.to_numpy()).mean()
-    status = pd.Series(np.where(hours >= 18, "complete", "partial"), index=hours.index)
-    status[blocked_day] = "blocked"
+    labels = np.where(hours.to_numpy() >= 18, "complete", "partial").astype(object)
+    labels[np.asarray(hours.index == blocked_day)] = "blocked"
+    status = pd.Series(labels, index=hours.index)
     ok = status == "complete"
     out_dir.mkdir(parents=True, exist_ok=True)
     fact.to_csv(out_dir / FACT, index=False, lineterminator="\n")
     pd.DataFrame(
         {
             "location_id": LOCATION_ID,
-            "local_date": hours.index.strftime("%Y-%m-%d"),
+            "local_date": pd.DatetimeIndex(hours.index).strftime("%Y-%m-%d"),
             "parameter": "pm25",
             "status": status.to_numpy(),
             "reason": [f"{h} of 24 hours" for h in hours.to_numpy()],
@@ -141,7 +144,7 @@ def make_fixture(out_dir: Path, seed: int = 4) -> None:
     pd.DataFrame(
         {
             "location_id": LOCATION_ID,
-            "local_date": hours.index.strftime("%Y-%m-%d"),
+            "local_date": pd.DatetimeIndex(hours.index).strftime("%Y-%m-%d"),
             "parameter": "pm25",
             "daily_mean": means.where(ok).round(4).to_numpy(),
             "hours_observed": hours.to_numpy(),

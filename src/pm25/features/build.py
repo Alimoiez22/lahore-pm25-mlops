@@ -106,8 +106,8 @@ def _calendar(index: pd.DatetimeIndex, target_local: pd.DatetimeIndex, offset: i
     cols: dict[str, np.ndarray] = {}
     cols.update(_cyc(issue_local.hour.to_numpy(dtype="float64"), 24, "cal_issue_hour"))
     cols.update(_cyc(target_local.hour.to_numpy(dtype="float64"), 24, "cal_target_hour"))
-    cols.update(_cyc(target_local.dayofyear.to_numpy(dtype="float64"), 365.25, "cal_target_doy"))
-    dow = target_local.dayofweek.to_numpy()
+    cols.update(_cyc(target_local.day_of_year.to_numpy(dtype="float64"), 365.25, "cal_target_doy"))
+    dow = target_local.day_of_week.to_numpy()
     cols["cal_target_dow"] = dow.astype("float64")
     cols["cal_target_weekend"] = (dow >= 5).astype("float64")
     return pd.DataFrame(cols, index=index)
@@ -131,9 +131,9 @@ def _weather_block(source: pd.DataFrame, variables: list[str], prefix: str) -> p
         if var in variables:
             cols[f"{prefix}{var}_mean24"] = source[var].rolling(24, min_periods=12).mean()
     if "precipitation" in variables:
-        cols[f"{prefix}precipitation_sum24"] = source["precipitation"].rolling(
-            24, min_periods=12
-        ).sum()
+        cols[f"{prefix}precipitation_sum24"] = (
+            source["precipitation"].rolling(24, min_periods=12).sum()
+        )
     return pd.DataFrame(cols)
 
 
@@ -242,9 +242,7 @@ def _daily_weather(block: pd.DataFrame, offset: int) -> pd.DataFrame:
     precip = [c for c in keep if c.endswith("precipitation")]
     for c in precip:
         agg[c] = block[c].groupby(days).sum().where(counts[c] >= 18)
-    agg.columns = pd.Index(
-        [f"{c}_daysum" if c in precip else f"{c}_daymean" for c in agg.columns]
-    )
+    agg.columns = pd.Index([f"{c}_daysum" if c in precip else f"{c}_daymean" for c in agg.columns])
     return agg
 
 
@@ -304,9 +302,7 @@ def build_daily(
         target_day - pd.Timedelta(days=week_back)
     ).to_numpy()
     standin_day = (
-        standin.astype("float64")
-        .groupby(local_day(pd.DatetimeIndex(standin.index), offset))
-        .max()
+        standin.astype("float64").groupby(local_day(pd.DatetimeIndex(standin.index), offset)).max()
     )
     meta["wx_is_standin"] = standin_day.reindex(target_day).fillna(0.0).to_numpy() > 0
     meta["local_month"] = target_day.month

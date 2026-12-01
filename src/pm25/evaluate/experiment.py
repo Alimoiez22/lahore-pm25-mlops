@@ -34,7 +34,7 @@ from pm25.evaluate.report import (
     season_of,
     wide_predictions,
 )
-from pm25.evaluate.splits import Fold, rolling_folds, test_fold, ts
+from pm25.evaluate.splits import Fold, final_fold, rolling_folds, ts
 from pm25.features.build import build, feature_hash
 from pm25.meta import run_metadata, sha256_file, write_json
 from pm25.train.lgbm import ModelParams
@@ -289,7 +289,7 @@ def stage_test(cfg: Config, paths: Paths, note: str = "") -> None:
     pred_dir.mkdir(exist_ok=True)
     for loc_id, station in _stations(cfg, paths).items():
         params = load_params(cfg, paths, loc_id)
-        fold = test_fold(cfg.train.splits[str(loc_id)])
+        fold = final_fold(cfg.train.splits[str(loc_id)])
         sets = _feature_sets_for(cfg, fold)
         for target in cfg.features.targets:
             wide = wide_predictions(station, cfg, target, sets, fold, params[target], True)
@@ -329,9 +329,12 @@ def stage_latency(cfg: Config, paths: Paths, latency_h: int = 72) -> None:
     records = []
     for loc_id, station in _stations(cfg, paths).items():
         params = load_params(cfg, paths, loc_id)
-        fold = test_fold(cfg.train.splits[str(loc_id)])
-        sets = [s for s in ("pm_only", cfg.features.main_feature_set) if s in
-                _feature_sets_for(cfg, fold)]
+        fold = final_fold(cfg.train.splits[str(loc_id)])
+        sets = [
+            s
+            for s in ("pm_only", cfg.features.main_feature_set)
+            if s in _feature_sets_for(cfg, fold)
+        ]
         for target in cfg.features.targets:
             wide = wide_predictions(station, late_cfg, target, sets, fold, params[target], False)
             if len(wide) < 20:

@@ -1,0 +1,3 @@
+location_id,first_hour_utc,last_hour_utc,hours_on_grid,hours_observed,hours_usable,hours_masked_by_status,usable_share_of_grid,pm25_usable_mean,pm25_usable_median,pm25_usable_p95,pm25_usable_max
+8664,2019-05-22T22:00Z,2025-02-18T13:00Z,50368,36409,34528,1881,0.6855,130.97,82,383,974
+4568423,2025-05-30T12:00Z,2026-11-14T19:00Z,12800,11882,11495,387,0.898,94.07,57.3,285.45,549.89

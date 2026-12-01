@@ -162,8 +162,9 @@ def _cmd_compare(args: argparse.Namespace) -> int:
     cfg, settings = _load(args)
     loc = _location(args, cfg)
     result = _compare(cfg, settings, loc)
-    audit.record(settings.audit_log, "compare", "pm25 compare", reg.model_name(loc),
-                 result.as_dict())
+    audit.record(
+        settings.audit_log, "compare", "pm25 compare", reg.model_name(loc), result.as_dict()
+    )
     _print(result.as_dict())
     return 0
 
@@ -207,12 +208,19 @@ def _cmd_forecast(args: argparse.Namespace) -> int:
     days = [last - timedelta(days=i) for i in reversed(range(args.days))]
     counts: dict[str, int] = {}
     for day in days:
-        made = run_batch(bundle, reg.model_name(loc), version, station, cfg,
-                         settings.forecast_db, day)
+        made = run_batch(
+            bundle, reg.model_name(loc), version, station, cfg, settings.forecast_db, day
+        )
         for f in made:
             counts[f.status] = counts.get(f.status, 0) + 1
-    _print({"location_id": loc, "days": [d.isoformat() for d in (days[0], days[-1])],
-            "forecasts_by_status": counts, "table": str(settings.forecast_db)})
+    _print(
+        {
+            "location_id": loc,
+            "days": [d.isoformat() for d in (days[0], days[-1])],
+            "forecasts_by_status": counts,
+            "table": str(settings.forecast_db),
+        }
+    )
     return 0
 
 

@@ -65,7 +65,9 @@ def _year_chunks(start: date, end: date) -> list[tuple[date, date]]:
     return chunks
 
 
-def fetch_era5(lat: float, lon: float, start: date, end: date, variables: list[str]) -> pd.DataFrame:
+def fetch_era5(
+    lat: float, lon: float, start: date, end: date, variables: list[str]
+) -> pd.DataFrame:
     """Hourly ERA5 values (UTC) for one point. Column names are the variable names."""
     frames = []
     for a, b in _year_chunks(start, end):

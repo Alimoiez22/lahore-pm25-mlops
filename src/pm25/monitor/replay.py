@@ -33,7 +33,7 @@ from pm25.data.load import StationData
 from pm25.evaluate import metrics
 from pm25.evaluate.report import paired_mae_difference
 from pm25.evaluate.splits import end_exclusive, ts
-from pm25.features.build import FeatureFrame, build, training_rows
+from pm25.features.build import FeatureFrame, build
 from pm25.monitor import drift
 from pm25.monitor.policy import WindowHealth, decide
 from pm25.registry import audit
@@ -104,7 +104,12 @@ def _fit(
     """Fit on labels before ``cutoff - holdout_days`` and store the holdout MAE."""
     train_end = cutoff - pd.Timedelta(days=holdout_days)
     bundle = fit_bundle(
-        station, cfg, cfg.features.main_feature_set, train_start, train_end, params,
+        station,
+        cfg,
+        cfg.features.main_feature_set,
+        train_start,
+        train_end,
+        params,
         with_quantiles=False,
     )
     if holdout_days:
@@ -113,7 +118,9 @@ def _fit(
         rows = fr[(fr.index >= train_end) & (fr["target_time"] < cutoff)]
         if len(rows):
             y = rows["y"].to_numpy(dtype="float64")
-            bundle.notes["holdout_mae"] = metrics.mae(y, bundle.models[monitored].predict_point(rows))
+            bundle.notes["holdout_mae"] = metrics.mae(
+                y, bundle.models[monitored].predict_point(rows)
+            )
             bundle.notes["holdout_n"] = len(rows)
     return bundle
 
@@ -262,8 +269,21 @@ def run_replay(
             )
             if p == "guarded" and proposal.propose_retraining and decision_time < stop:
                 rec["action"] = _guarded_step(
-                    spec, station, cfg, params, frames, timelines[p], version, champion,
-                    w_end, decision_time, dev_start, holdout, proposal.reasons, audit_path, name,
+                    spec,
+                    station,
+                    cfg,
+                    params,
+                    frames,
+                    timelines[p],
+                    version,
+                    champion,
+                    w_end,
+                    decision_time,
+                    dev_start,
+                    holdout,
+                    proposal.reasons,
+                    audit_path,
+                    name,
                 )
             if p == "scheduled" and decision_time < stop:
                 bundle = _fit(station, cfg, params, dev_start, w_end, frames, 0)
@@ -297,27 +317,45 @@ def _guarded_step(
     mon = cfg.monitoring
     when = decision_time.isoformat()
     champion, _ = timeline.at(decision_time)
-    audit.record(audit_path, "retraining_proposal", "monitor", name,
-                 {"window_end": w_end.isoformat(), "reasons": list(reasons)}, when)
+    audit.record(
+        audit_path,
+        "retraining_proposal",
+        "monitor",
+        name,
+        {"window_end": w_end.isoformat(), "reasons": list(reasons)},
+        when,
+    )
     new_days = (w_end - holdout - pd.Timestamp(champion.train_end)).days
     if new_days < mon.retraining.min_new_label_days:
-        audit.record(audit_path, "proposal_rejected", "policy", name,
-                     {"why": f"only {new_days} days of new labels"}, when)
+        audit.record(
+            audit_path,
+            "proposal_rejected",
+            "policy",
+            name,
+            {"why": f"only {new_days} days of new labels"},
+            when,
+        )
         return f"proposal rejected: only {new_days} days of new labels"
     audit.record(audit_path, "proposal_approved", SIM_APPROVER, name, {}, when)
-    challenger = _fit(station, cfg, params, dev_start, w_end, frames,
-                      mon.retraining.holdout_days)
+    challenger = _fit(station, cfg, params, dev_start, w_end, frames, mon.retraining.holdout_days)
     result = compare(challenger, champion, station, cfg, w_end - holdout, w_end, frames)
     audit.record(audit_path, "compare", "pm25 compare", name, result.as_dict(), when)
     if not result.challenger_wins:
-        audit.record(audit_path, "refuse_promotion", SIM_APPROVER, name,
-                     {"why": result.reason}, when)
+        audit.record(
+            audit_path, "refuse_promotion", SIM_APPROVER, name, {"why": result.reason}, when
+        )
         return f"challenger rejected (ratio {result.mean_mae_ratio:.3f})"
     version["guarded"] += 1
     label = f"v{version['guarded']}"
     timeline.add(decision_time, challenger, label)
-    audit.record(audit_path, "promote", SIM_APPROVER, name,
-                 {"new_champion": label, "comparison": result.as_dict()}, when)
+    audit.record(
+        audit_path,
+        "promote",
+        SIM_APPROVER,
+        name,
+        {"new_champion": label, "comparison": result.as_dict()},
+        when,
+    )
     return f"challenger promoted -> {label} (ratio {result.mean_mae_ratio:.3f})"
 
 
@@ -356,8 +394,6 @@ def _summary(
         rec["windows_with_drift_alarm"] = int(w["drift_alarm"].sum())
         rec["windows_with_performance_alarm"] = int(w["performance_alarm"].sum())
         rec["windows_with_both"] = int((w["drift_alarm"] & w["performance_alarm"]).sum())
-        rec["retrainings_or_promotions"] = int(
-            w["action"].str.contains("promoted|retrained").sum()
-        )
+        rec["retrainings_or_promotions"] = int(w["action"].str.contains("promoted|retrained").sum())
         records.append(rec)
     return pd.DataFrame(records)

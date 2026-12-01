@@ -78,7 +78,8 @@ def tune_target(
     if table.empty:
         raise ValueError(f"no fold had data for target {target}")
     mean_mae = table.groupby("candidate")["valid_mae"].mean()
-    best = int(mean_mae.idxmin())
+    best = int(mean_mae.to_numpy().argmin())
+    best = int(mean_mae.index.to_numpy()[best])
     table["mean_valid_mae"] = table["candidate"].map(mean_mae)
     table["chosen"] = table["candidate"] == best
     return candidates[best], table

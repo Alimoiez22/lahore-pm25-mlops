@@ -51,11 +51,15 @@ def run_demo() -> int:
     cutoff = end_exclusive(split.dev_end)
     bundle, version, metrics = train_challenger(station, cfg, settings, cutoff)
     monitored = f"h{cfg.monitoring.monitored_horizon_h}"
-    _step("1. challenger registered", {
-        "model": name, "version": version,
-        f"holdout_mae_{monitored}": metrics[f"holdout_mae_{monitored}"],
-        f"holdout_mae_persistence_{monitored}": metrics[f"holdout_mae_persistence_{monitored}"],
-    })
+    _step(
+        "1. challenger registered",
+        {
+            "model": name,
+            "version": version,
+            f"holdout_mae_{monitored}": metrics[f"holdout_mae_{monitored}"],
+            f"holdout_mae_persistence_{monitored}": metrics[f"holdout_mae_persistence_{monitored}"],
+        },
+    )
 
     # 2. guarded promotion
     start = pd.Timestamp(bundle.notes["holdout_start"])
@@ -75,8 +79,15 @@ def run_demo() -> int:
     first_day = cutoff.date()
     counts: dict[str, int] = {}
     for i in range(30):
-        for f in run_batch(champion, name, champ_version, station, cfg, settings.forecast_db,
-                           first_day + pd.Timedelta(days=i)):
+        for f in run_batch(
+            champion,
+            name,
+            champ_version,
+            station,
+            cfg,
+            settings.forecast_db,
+            first_day + pd.Timedelta(days=i),
+        ):
             counts[f.status] = counts.get(f.status, 0) + 1
     _step("3. batch forecasts stored", {"by_status": counts, "table": str(settings.forecast_db)})
 
@@ -99,17 +110,28 @@ def run_demo() -> int:
     cutoff2 = cutoff + pd.Timedelta(days=30 + cfg.monitoring.retraining.holdout_days)
     challenger, version2, _ = train_challenger(station, cfg, settings, cutoff2)
     result2 = compare(
-        challenger, champion, station, cfg,
+        challenger,
+        champion,
+        station,
+        cfg,
         pd.Timestamp(challenger.notes["holdout_start"]),
         pd.Timestamp(challenger.notes["holdout_end"]),
     )
     moved2 = reg.promote(settings, loc, result2, APPROVER, "demo: retraining after proposal")
-    _step("6. second challenger", {
-        "version": version2, "promoted": moved2, "rule": result2.reason,
-    })
-    _step("audit log (last 6 events)", [
-        {k: e[k] for k in ("recorded_utc", "action", "actor", "model")}
-        for e in audit.read(settings.audit_log)[-6:]
-    ])
+    _step(
+        "6. second challenger",
+        {
+            "version": version2,
+            "promoted": moved2,
+            "rule": result2.reason,
+        },
+    )
+    _step(
+        "audit log (last 6 events)",
+        [
+            {k: e[k] for k in ("recorded_utc", "action", "actor", "model")}
+            for e in audit.read(settings.audit_log)[-6:]
+        ],
+    )
     print("\ndemo finished")
     return 0

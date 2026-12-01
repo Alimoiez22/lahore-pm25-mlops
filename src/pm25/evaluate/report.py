@@ -122,10 +122,10 @@ def score_wide(wide: pd.DataFrame, cfg: Config, with_ci: bool = True) -> pd.Data
     methods: dict[str, tuple[str, str | None]] = {
         label: (col, None) for label, col in BASELINE_COLUMNS.items()
     }
-    for col in wide.columns:
-        if col.startswith("yhat__"):
-            fs = col.split("__", 1)[1]
-            methods[method_label(fs, cfg)] = (col, fs)
+    for name in wide.columns:
+        if str(name).startswith("yhat__"):
+            fs_name = str(name).split("__", 1)[1]
+            methods[method_label(fs_name, cfg)] = (str(name), fs_name)
     records = []
     for label, (col, fs) in methods.items():
         f = wide[col].to_numpy(dtype="float64")

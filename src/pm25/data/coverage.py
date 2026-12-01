@@ -62,7 +62,12 @@ def monthly_coverage(station: StationData, cfg: Config) -> pd.DataFrame:
     )
     out["usable_share"] = (out["hours_usable"] / out["hours_in_grid"]).round(3)
     daily = station.daily
-    complete = daily["daily_mean"].notna().groupby(daily.index.to_period("M").astype(str)).sum()
+    complete = (
+        daily["daily_mean"]
+        .notna()
+        .groupby(pd.DatetimeIndex(daily.index).to_period("M").astype(str))
+        .sum()
+    )
     out["complete_days"] = complete.reindex(out.index).fillna(0).astype(int)
     out.insert(0, "location_id", station.location_id)
     out.loc[out["hours_usable"] == 0, "pm25_mean"] = np.nan

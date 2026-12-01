@@ -7,7 +7,6 @@ retraining proposal in the audit log when the policy asks for one. It never retr
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -104,17 +103,37 @@ def monitoring_report(
         out_dir / f"{stem}_features.csv", index=False, lineterminator="\n", float_format="%.6g"
     )
     report = _markdown(
-        model_name, model_version, station.location_id, start, as_of, used_scheme, len(ref),
-        len(cur), summary, table, len(scored), mae, mae_b1, reference_mae, proposal.reasons,
-        proposal.propose_retraining, labels_until,
+        model_name,
+        model_version,
+        station.location_id,
+        start,
+        as_of,
+        used_scheme,
+        len(ref),
+        len(cur),
+        summary,
+        table,
+        len(scored),
+        mae,
+        mae_b1,
+        reference_mae,
+        proposal.reasons,
+        proposal.propose_retraining,
+        labels_until,
     )
     path = out_dir / f"{stem}.md"
     path.write_text(report, encoding="utf-8")
     if proposal.propose_retraining:
         audit.record(
-            settings.audit_log, "retraining_proposal", "pm25 monitor", model_name,
-            {"window_end": as_of.isoformat(), "reasons": list(proposal.reasons),
-             "report": path.name},
+            settings.audit_log,
+            "retraining_proposal",
+            "pm25 monitor",
+            model_name,
+            {
+                "window_end": as_of.isoformat(),
+                "reasons": list(proposal.reasons),
+                "report": path.name,
+            },
         )
     return {
         "report": str(path),
@@ -127,10 +146,23 @@ def monitoring_report(
 
 
 def _markdown(
-    model_name: str, version: str, location_id: int, start: pd.Timestamp, end: pd.Timestamp,
-    scheme: str, n_ref: int, n_cur: int, summary: dict[str, object], table: pd.DataFrame,
-    n_scored: int, mae: float, mae_b1: float, reference_mae: float, reasons: tuple[str, ...],
-    propose: bool, labels_until: pd.Timestamp,
+    model_name: str,
+    version: str,
+    location_id: int,
+    start: pd.Timestamp,
+    end: pd.Timestamp,
+    scheme: str,
+    n_ref: int,
+    n_cur: int,
+    summary: dict[str, object],
+    table: pd.DataFrame,
+    n_scored: int,
+    mae: float,
+    mae_b1: float,
+    reference_mae: float,
+    reasons: tuple[str, ...],
+    propose: bool,
+    labels_until: pd.Timestamp,
 ) -> str:
     def num(value: float) -> str:
         return "not available" if np.isnan(value) else f"{value:.2f}"

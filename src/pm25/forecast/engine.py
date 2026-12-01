@@ -53,7 +53,9 @@ def latest_issue_time(station: StationData, cfg: Config) -> pd.Timestamp:
     return pd.Timestamp(candidates[-1])
 
 
-def _exceedance(cfg: Config, yhat: float, q10: float | None, q90: float | None) -> list[dict[str, Any]]:
+def _exceedance(
+    cfg: Config, yhat: float, q10: float | None, q90: float | None
+) -> list[dict[str, Any]]:
     out = []
     for threshold in cfg.guidelines.analysis_thresholds_ugm3:
         if q10 is not None and q10 > threshold:
@@ -90,8 +92,12 @@ def make_forecast(
     past = truncate(station, issue_time, cfg.locations.utc_offset_hours)
     window_start = issue_time - pd.Timedelta(days=HISTORY_DAYS)
     past = type(past)(
-        past.location_id, past.hourly.loc[window_start:], past.daily, past.era5,
-        past.forecast, past.data_hash,
+        past.location_id,
+        past.hourly.loc[window_start:],
+        past.daily,
+        past.era5,
+        past.forecast,
+        past.data_hash,
     )
     ff = build(past, cfg, target, bundle.feature_set)
     row = ff.frame.loc[[issue_time]]
@@ -110,8 +116,18 @@ def make_forecast(
             if target == cfg.features.daily_target:
                 exceedance = _exceedance(cfg, yhat, q10, q90)
         return Forecast(
-            bundle.location_id, target, issue_time, target_time, status, reason,
-            yhat, q10, q50, q90, day_status, exceedance,
+            bundle.location_id,
+            target,
+            issue_time,
+            target_time,
+            status,
+            reason,
+            yhat,
+            q10,
+            q50,
+            q90,
+            day_status,
+            exceedance,
         )
 
     if n_recent < 1:

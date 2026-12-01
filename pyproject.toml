@@ -58,7 +58,7 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
 python_version = "3.12"
 strict = true
 files = ["src", "tests", "experiments", "scripts"]
-mypy_path = "src"
+mypy_path = "src:experiments/analysis"
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
@@ -66,9 +66,25 @@ module = ["lightgbm.*", "mlflow.*", "joblib.*", "matplotlib.*"]
 ignore_missing_imports = true
 follow_imports = "skip"
 
+# Tests and analysis scripts index pandas objects in ways the pandas stubs cannot type
+# precisely. They are still checked (untyped functions are errors), with these codes off.
+[[tool.mypy.overrides]]
+module = ["tests.*", "common", "tables", "make_figures", "make_cards", "make_readme_tables"]
+disable_error_code = [
+    "operator", "index", "arg-type", "attr-defined", "call-overload", "union-attr",
+    "unused-ignore", "comparison-overlap",
+]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra --strict-markers"
+filterwarnings = [
+    "ignore:Using `httpx` with `starlette.testclient`",
+    "ignore:.*Type hint used in the model's predict function.*",
+    "ignore:.*Failed to infer signature from type hint.*",
+    "ignore:.*noload.*loader strategy is deprecated.*",
+]
 markers = [
     "slow: trains real models on the fixture (still under a minute)",
 ]

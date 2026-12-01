@@ -111,7 +111,6 @@ def fit_target(
     y = rows["y"].to_numpy(dtype="float64")
     point = _fit(x, y, params, {"objective": objective_point}, seed)
     quantiles = {
-        q: _fit(x, y, params, {"objective": "quantile", "alpha": q}, seed)
-        for q in quantile_levels
+        q: _fit(x, y, params, {"objective": "quantile", "alpha": q}, seed) for q in quantile_levels
     }
     return TargetModel(target, list(feature_names), params, point, quantiles)

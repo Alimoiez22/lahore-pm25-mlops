@@ -110,8 +110,12 @@ def log_and_register(
     for key, value in tags.items():
         client.set_model_version_tag(name, version, key, value)
     audit.record(
-        settings.audit_log, "register_challenger", actor, name,
-        {"version": version, "train_end": bundle.train_end, "metrics": metrics, **tags}, when,
+        settings.audit_log,
+        "register_challenger",
+        actor,
+        name,
+        {"version": version, "train_end": bundle.train_end, "metrics": metrics, **tags},
+        when,
     )
     return version
 
@@ -151,16 +155,34 @@ def promote(
     }
     actor = approved_by.strip() or "nobody"
     if not approved_by.strip():
-        audit.record(settings.audit_log, "refuse_promotion", actor, name,
-                     {**details, "why": "no approver named"}, when)
+        audit.record(
+            settings.audit_log,
+            "refuse_promotion",
+            actor,
+            name,
+            {**details, "why": "no approver named"},
+            when,
+        )
         return False
     if challenger is None:
-        audit.record(settings.audit_log, "refuse_promotion", actor, name,
-                     {**details, "why": "no challenger registered"}, when)
+        audit.record(
+            settings.audit_log,
+            "refuse_promotion",
+            actor,
+            name,
+            {**details, "why": "no challenger registered"},
+            when,
+        )
         return False
     if not comparison.challenger_wins:
-        audit.record(settings.audit_log, "refuse_promotion", actor, name,
-                     {**details, "why": comparison.reason}, when)
+        audit.record(
+            settings.audit_log,
+            "refuse_promotion",
+            actor,
+            name,
+            {**details, "why": comparison.reason},
+            when,
+        )
         return False
     client = _client(settings)
     if champion is not None:

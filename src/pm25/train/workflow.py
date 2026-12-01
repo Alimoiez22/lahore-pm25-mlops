@@ -32,8 +32,13 @@ def holdout_window(cfg: Config, cutoff: pd.Timestamp) -> tuple[pd.Timestamp, pd.
     return cutoff - pd.Timedelta(days=cfg.monitoring.retraining.holdout_days), cutoff
 
 
-def _holdout_figure(bundle: ForecastBundle, station: StationData, cfg: Config,
-                    start: pd.Timestamp, end: pd.Timestamp) -> Any:
+def _holdout_figure(
+    bundle: ForecastBundle,
+    station: StationData,
+    cfg: Config,
+    start: pd.Timestamp,
+    end: pd.Timestamp,
+) -> Any:
     target = f"h{cfg.monitoring.monitored_horizon_h}"
     mode = cfg.features.feature_sets[bundle.feature_set].weather
     ff = build(station, cfg, target, bundle.feature_set)

@@ -50,7 +50,7 @@ def rolling_folds(split: Split) -> list[Fold]:
     return folds
 
 
-def test_fold(split: Split) -> Fold:
+def final_fold(split: Split) -> Fold:
     """The final split: train on the whole development period, score the test period."""
     train_end = end_exclusive(split.dev_end)
     test_start = ts(split.test_start)

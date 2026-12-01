@@ -6,7 +6,6 @@ the search size replaced, so the fixture always exercises the same code paths.
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import Any
 
 import yaml

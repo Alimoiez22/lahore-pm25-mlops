@@ -57,7 +57,7 @@ def _sentinel_commit(sentinel_repo: Path | None) -> str:
     if sentinel_repo is None:
         return "unknown"
     try:
-        return subprocess.run(  # noqa: S603
+        return subprocess.run(
             ["git", "rev-parse", "HEAD"],  # noqa: S607
             cwd=sentinel_repo,
             capture_output=True,
@@ -99,7 +99,7 @@ def extract(raw_dir: Path, sentinel_repo: Path | None = None) -> dict[str, int]:
         for name, query in QUERIES.items():
             target = raw_dir / name
             statement = sql.SQL("COPY ({}) TO STDOUT WITH (FORMAT csv, HEADER)").format(
-                sql.SQL(query)  # type: ignore[arg-type]
+                sql.SQL(query)  # type: ignore[arg-type,unused-ignore]
             )
             with target.open("wb") as fh, cur.copy(statement) as copy:
                 for chunk in copy:

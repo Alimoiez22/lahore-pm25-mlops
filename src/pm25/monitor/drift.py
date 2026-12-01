@@ -90,7 +90,9 @@ def feature_drift(
     return pd.DataFrame(records)
 
 
-def summarise(table: pd.DataFrame, prediction_psi: float, cfg: MonitoringConfig) -> dict[str, object]:
+def summarise(
+    table: pd.DataFrame, prediction_psi: float, cfg: MonitoringConfig
+) -> dict[str, object]:
     """Window-level drift summary and the drift alarm."""
     scored = table[table["psi"].notna()]
     share = float(scored["psi_alarm"].mean()) if len(scored) else float("nan")
