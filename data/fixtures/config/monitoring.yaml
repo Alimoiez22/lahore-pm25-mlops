@@ -9,6 +9,7 @@ psi_alarm: 0.2
 ks_alpha: 0.01
 drift_share_alarm: 0.3
 monitored_horizon_h: 24
+policy_reference_scheme: same_season
 performance:
   mae_ratio_alarm: 1.25
   min_skill_vs_persistence: 0.0

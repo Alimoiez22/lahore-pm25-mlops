@@ -146,6 +146,7 @@ class MonitoringConfig(_Strict):
     ks_alpha: float
     drift_share_alarm: float
     monitored_horizon_h: int
+    policy_reference_scheme: Literal["same_season", "recent_year"]
     performance: PerformanceRule
     retraining: RetrainingRule
     replays: list[Replay]

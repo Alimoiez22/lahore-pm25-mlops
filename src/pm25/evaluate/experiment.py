@@ -8,6 +8,7 @@ tune      hyperparameter search on the validation folds
 cv        rolling-origin evaluation on the development period
 test      final test period, baselines next to every model variant
 latency   sensitivity: the same test with observations that arrive 72 h late
+replay    simulated deployment: drift, delayed labels, retraining policies
 
 Each stage writes CSV files into the results directory and its own metadata JSON.
 """
@@ -342,6 +343,26 @@ def stage_latency(cfg: Config, paths: Paths, latency_h: int = 72) -> None:
     _meta(cfg, paths, "latency", obs_latency_h=latency_h)
 
 
+# ----------------------------------------------------------------------------- replay
+def stage_replay(cfg: Config, paths: Paths) -> None:
+    """Simulated deployment with delayed labels and the three retraining policies."""
+    from pm25.monitor.replay import run_replay
+
+    audit_path = paths.result("replay_audit_log.jsonl")
+    if audit_path.exists():
+        audit_path.unlink()  # the replay is a simulation; its log is rebuilt on every run
+    windows, summaries = [], []
+    for spec in cfg.monitoring.replays:
+        station = load_station(paths.data_dir, spec.location_id, cfg)
+        params = load_params(cfg, paths, spec.location_id)
+        w, s = run_replay(spec, station, cfg, params, audit_path)
+        windows.append(w)
+        summaries.append(s)
+    _save(pd.concat(windows), paths.result("replay_windows.csv"))
+    _save(pd.concat(summaries), paths.result("replay_summary.csv"))
+    _meta(cfg, paths, "replay")
+
+
 STAGES = {
     "coverage": stage_coverage,
     "features": stage_features,
@@ -349,4 +370,5 @@ STAGES = {
     "cv": stage_cv,
     "test": stage_test,
     "latency": stage_latency,
+    "replay": stage_replay,
 }

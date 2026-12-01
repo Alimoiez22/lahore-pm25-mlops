@@ -46,7 +46,7 @@ fixed_params:
   bagging_fraction: 0.8
   bagging_freq: 1
   verbose: -1
-  num_threads: 4
+  num_threads: 2
 bootstrap:
   n_resamples: 100
   block_days: 7

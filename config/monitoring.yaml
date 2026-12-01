@@ -10,6 +10,10 @@ psi_alarm: 0.2                 # common rule of thumb for PSI
 ks_alpha: 0.01
 drift_share_alarm: 0.3         # share of monitored features with PSI >= psi_alarm
 monitored_horizon_h: 24
+# Reference sample for the drift alarm that drives the policy. same_season = the same
+# calendar window in earlier training years; falls back to recent_year (the last
+# reference_days of training) when training has no such days. Both are always reported.
+policy_reference_scheme: same_season
 performance:
   mae_ratio_alarm: 1.25        # window MAE / champion's validation MAE
   min_skill_vs_persistence: 0.0

@@ -46,7 +46,8 @@ class ForecastBundle:
     config_hash: str
     n_train_rows: dict[str, int]
     params: dict[str, dict[str, Any]]
-    # Reference sample for drift monitoring: issue-time rows from the end of training.
+    # Reference for drift monitoring: the issue-time training rows of the monitored
+    # target (features, in-sample forecast and label), indexed by issue time.
     reference: dict[str, pd.DataFrame] = field(default_factory=dict)
     notes: dict[str, Any] = field(default_factory=dict)
 
@@ -94,7 +95,7 @@ def fit_bundle(
     n_rows: dict[str, int] = {}
     used_params: dict[str, dict[str, Any]] = {}
     reference: dict[str, pd.DataFrame] = {}
-    ref_start = train_end - pd.Timedelta(days=cfg.monitoring.reference_days)
+    monitored = f"h{cfg.monitoring.monitored_horizon_h}"
     for target in targets or cfg.features.targets:
         ff = build(station, cfg, target, feature_set)
         rows = training_rows(ff, train_start, train_end)
@@ -107,11 +108,12 @@ def fit_bundle(
         hashes[target] = feature_hash(cfg, station, target, feature_set)
         n_rows[target] = len(rows)
         used_params[target] = params.as_dict()
-        ref = rows[rows["is_issue_time"].to_numpy() & (rows.index >= ref_start)]
-        ref_frame = ref[ff.feature_names].copy()
-        ref_frame["yhat"] = models[target].predict_point(ref)
-        ref_frame["y"] = ref["y"].to_numpy()
-        reference[target] = ref_frame.astype(np.float32)
+        if target == monitored:
+            ref = rows[rows["is_issue_time"].to_numpy()]
+            ref_frame = ref[ff.feature_names].copy()
+            ref_frame["yhat"] = models[target].predict_point(ref)
+            ref_frame["y"] = ref["y"].to_numpy()
+            reference[target] = ref_frame.astype(np.float32)
     return ForecastBundle(
         location_id=station.location_id,
         feature_set=feature_set,
