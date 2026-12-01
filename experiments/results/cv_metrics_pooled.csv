@@ -1,0 +1,106 @@
+location_id,target,fold,method,feature_set,n,n_days,mae,rmse,median_ae,bias,skill_mae_vs_persistence,skill_mse_vs_persistence,mae_lo,mae_hi,skill_mae_lo,skill_mae_hi
+8664,h1,all folds pooled,B1 persistence,,556,281,21.2788,37.075,11,-6.95144,0,0,17.4775,25.2572,0,0
+8664,h1,all folds pooled,B2 seasonal naive (yesterday),,556,281,57.9083,97.5309,27,-0.00539568,-1.72141,-5.92025,46.5763,71.5189,-2.21652,-1.3335
+8664,h1,all folds pooled,B2 seasonal naive (last week),,556,281,69.8112,114.921,34,-3.07734,-2.28079,-8.60813,57.9092,84.3063,-2.83495,-1.76043
+8664,h1,all folds pooled,B3 climatology,,556,281,58.0776,90.2487,35.578,-5.66642,-1.72937,-4.92543,49.221,67.728,-2.16091,-1.34351
+8664,h1,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,556,281,20.9536,39.7476,10.4816,-6.62094,0.0152816,-0.14937,17.2754,24.8003,-0.0652889,0.0831696
+8664,h1,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,556,281,21.1405,39.9713,10.5656,-6.72941,0.00649796,-0.16234,17.3479,24.9979,-0.0816992,0.0808122
+8664,h1,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,556,281,20.9654,39.3202,10.6875,-6.11668,0.0147272,-0.124783,17.1243,24.9735,-0.0774111,0.0932377
+8664,h6,all folds pooled,B1 persistence,,538,280,75.8383,113.027,41,-8.52602,0,0,59.5163,93.16,0,0
+8664,h6,all folds pooled,B2 seasonal naive (yesterday),,538,280,56.6877,87.0202,32,-1.58736,0.252518,0.407248,45.7087,68.4859,0.136109,0.352647
+8664,h6,all folds pooled,B2 seasonal naive (last week),,538,280,71.0353,106.219,42,-0.972119,0.0633318,0.116851,56.2484,85.7915,-0.103774,0.20663
+8664,h6,all folds pooled,B3 climatology,,538,280,57.109,85.2184,35.8973,-8.29145,0.246964,0.43154,45.4773,68.988,0.104503,0.363096
+8664,h6,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,538,280,45.2104,72.2429,23.6815,-18.8682,0.403858,0.59147,36.3442,54.474,0.319058,0.480574
+8664,h6,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,538,280,45.0998,71.1901,23.2808,-14.4403,0.405316,0.603291,35.9706,54.4764,0.326647,0.47867
+8664,h6,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,538,280,44.1524,70.0707,22.8931,-13.0318,0.417809,0.615669,35.2734,53.358,0.332899,0.498966
+8664,h12,all folds pooled,B1 persistence,,555,304,79.4054,121.594,42,0.198198,0,0,62.1509,97.141,0,0
+8664,h12,all folds pooled,B2 seasonal naive (yesterday),,555,304,55.436,93.8404,26,0.830631,0.301861,0.404395,43.5125,68.3671,0.19814,0.390668
+8664,h12,all folds pooled,B2 seasonal naive (last week),,555,304,68.4667,112.212,32,-2.54595,0.137758,0.148364,55.9055,82.4915,-0.00207805,0.241986
+8664,h12,all folds pooled,B3 climatology,,555,304,57.0423,88.339,33.3396,-6.74417,0.281632,0.472183,47.086,67.9022,0.167173,0.370749
+8664,h12,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,555,304,44.9588,79.9981,20.4063,-17.6752,0.433807,0.56715,36.1831,55.088,0.382429,0.480834
+8664,h12,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,555,304,41.4223,74.0539,19.9916,-12.1475,0.478344,0.629085,33.0982,50.5997,0.432742,0.522721
+8664,h12,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,555,304,40.7174,71.7107,19.639,-7.82052,0.487221,0.652187,32.624,49.8554,0.434622,0.534234
+8664,h24,all folds pooled,B1 persistence,,555,280,55.3928,93.8312,25,0.873874,0,0,43.2581,70.0933,0,0
+8664,h24,all folds pooled,B2 seasonal naive (yesterday),,555,280,55.3928,93.8312,25,0.873874,0,0,43.2581,70.0933,0,0
+8664,h24,all folds pooled,B2 seasonal naive (last week),,555,280,68.4703,112.212,32,-2.54234,-0.236086,-0.430165,55.2652,84.2839,-0.412733,-0.0654809
+8664,h24,all folds pooled,B3 climatology,,555,280,57.2348,88.386,33.0149,-6.73224,-0.0332541,0.112696,46.3717,67.8414,-0.175645,0.0830501
+8664,h24,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,555,280,45.5804,79.6488,21.709,-16.7272,0.177142,0.27945,36.36,55.7389,0.107054,0.236421
+8664,h24,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,555,280,42.0318,73.2207,20.3506,-10.967,0.241205,0.391063,33.4451,51.4371,0.17943,0.294085
+8664,h24,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,555,280,41.8646,71.106,22.5979,-5.8904,0.244222,0.425728,33.5945,51.3375,0.190114,0.289224
+8664,h48,all folds pooled,B1 persistence,,546,276,60.9487,102.276,27.5,-1.65201,0,0,47.8214,74.6545,0,0
+8664,h48,all folds pooled,B2 seasonal naive (yesterday),,546,276,60.9487,102.276,27.5,-1.65201,0,0,47.8214,74.6545,0,0
+8664,h48,all folds pooled,B2 seasonal naive (last week),,546,276,69.13,112.94,32,-3.49267,-0.134233,-0.219392,54.8793,84.8462,-0.271826,-0.0149788
+8664,h48,all folds pooled,B3 climatology,,546,276,57.979,89.4786,35.0619,-8.42611,0.0487244,0.2346,47.7141,68.3633,-0.0640483,0.150724
+8664,h48,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,546,276,49.5852,84.599,23.5612,-23.0764,0.186444,0.315803,39.2997,60.3105,0.100998,0.253803
+8664,h48,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,546,276,44.4688,75.9984,23.7609,-10.2299,0.27039,0.447847,36.1028,53.1741,0.20414,0.323661
+8664,h48,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,546,276,43.7253,74.2141,23.7832,-3.8687,0.282588,0.473469,35.714,52.1992,0.223714,0.327578
+8664,h72,all folds pooled,B1 persistence,,540,273,67.2185,110.033,34,-4.39259,0,0,52.0036,83.358,0,0
+8664,h72,all folds pooled,B2 seasonal naive (yesterday),,540,273,67.2185,110.033,34,-4.39259,0,0,52.0036,83.358,0,0
+8664,h72,all folds pooled,B2 seasonal naive (last week),,540,273,69.2796,113.285,32,-4.87222,-0.0306628,-0.0599784,55.7513,84.3293,-0.178536,0.0883845
+8664,h72,all folds pooled,B3 climatology,,540,273,59.5515,91.1522,36.1369,-8.05359,0.114062,0.31374,49.0333,70.0112,-0.0213336,0.213998
+8664,h72,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,540,273,56.7384,95.582,26.8908,-35.4927,0.155911,0.245417,44.2864,70.2035,0.0544396,0.239821
+8664,h72,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,540,273,46.6893,81.8328,22.4362,-18.0705,0.30541,0.446892,37.4077,57.8695,0.239615,0.36306
+8664,h72,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,540,273,46.1019,78.6179,22.7706,-9.70625,0.314149,0.489497,37.2837,56.5457,0.252228,0.367175
+8664,nextday,all folds pooled,B1 persistence,,266,266,36.0508,55.0406,21.8333,-1.30219,0,0,28.7816,44.9964,0,0
+8664,nextday,all folds pooled,B2 seasonal naive (yesterday),,266,266,39.1033,60.7054,21.4792,-1.11135,-0.0846708,-0.216435,30.7199,48.8368,-0.202819,0.0290282
+8664,nextday,all folds pooled,B2 seasonal naive (last week),,266,266,48.428,72.0933,26.8514,-3.36967,-0.343324,-0.715629,37.2373,60.6994,-0.619638,-0.131345
+8664,nextday,all folds pooled,B3 climatology,,266,266,43.8074,61.7912,26.5863,-6.39586,-0.215157,-0.260337,34.4979,53.5119,-0.42052,-0.0420824
+8664,nextday,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,266,266,32.5781,51.3106,17.0252,-16.9459,0.0963286,0.130944,26.0855,40.8495,0.0102767,0.177405
+8664,nextday,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,266,266,28.8225,44.6573,16.7873,-13.5214,0.200503,0.341709,22.9768,36.5687,0.122666,0.278536
+8664,nextday,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,266,266,27.6128,43.5374,14.9847,-11.4881,0.23406,0.374309,22.0537,34.8712,0.158403,0.305219
+4568423,h1,all folds pooled,B1 persistence,,211,107,15.9003,22.9615,10.3365,-8.28687,0,0,12.3845,19.1094,0,0
+4568423,h1,all folds pooled,B2 seasonal naive (yesterday),,211,107,45.5164,66.8323,29.5,-0.15274,-1.86261,-7.47175,36.4461,55.1548,-2.46073,-1.32836
+4568423,h1,all folds pooled,B2 seasonal naive (last week),,211,107,60.9071,86.375,45.2508,9.28562,-2.83056,-13.1506,47.9926,74.9388,-3.76958,-2.04398
+4568423,h1,all folds pooled,B3 climatology,,211,107,82.875,107.816,62.6707,-46.1945,-4.21216,-21.048,59.983,106.633,-5.40596,-3.12786
+4568423,h1,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,211,107,13.214,22.9048,8.69508,-1.35362,0.168947,0.00492703,10.3481,16.5275,0.0253567,0.283016
+4568423,h1,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,211,107,13.5341,22.9914,8.12442,-0.0349664,0.148814,-0.00260432,10.3413,17.0123,0.00154439,0.27539
+4568423,h1,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,211,107,13.8226,22.9975,9.23186,0.513817,0.13067,-0.00313733,10.7228,17.1335,-0.0241926,0.254589
+4568423,h1,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,211,107,13.7735,22.6749,8.3685,1.18988,0.133759,0.0248044,10.3458,17.3097,-0.0216224,0.263413
+4568423,h6,all folds pooled,B1 persistence,,203,107,73.0738,92.3115,60.6,-19.1421,0,0,59.2734,87.674,0,0
+4568423,h6,all folds pooled,B2 seasonal naive (yesterday),,203,107,43.2934,61.5442,29.4312,0.632626,0.407539,0.555509,32.7681,54.9771,0.276739,0.51839
+4568423,h6,all folds pooled,B2 seasonal naive (last week),,203,107,61.5079,85.4113,47.9773,6.42645,0.158276,0.14391,45.0727,82.222,-0.103742,0.363597
+4568423,h6,all folds pooled,B3 climatology,,203,107,76.1993,101.459,59.6849,-20.8299,-0.0427729,-0.207998,56.479,98.4271,-0.365101,0.212657
+4568423,h6,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,203,107,41.3598,57.2489,29.6582,-2.24486,0.433999,0.615388,32.1513,50.985,0.305496,0.546459
+4568423,h6,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,203,107,39.3533,55.4813,28.0804,-2.66967,0.461459,0.638772,30.122,49.301,0.316236,0.577665
+4568423,h6,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,203,107,35.1871,47.0888,27.8389,9.35081,0.518471,0.73979,27.6996,44.2901,0.368044,0.618906
+4568423,h6,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,203,107,34.7163,46.1399,27.6178,5.195,0.524914,0.750172,27.888,42.4832,0.394306,0.614757
+4568423,h12,all folds pooled,B1 persistence,,212,114,87.8996,110.753,81.1137,1.55233,0,0,72.8056,104.925,0,0
+4568423,h12,all folds pooled,B2 seasonal naive (yesterday),,212,114,45.6565,66.384,29.8338,0.507212,0.480583,0.640733,36.0801,56.1542,0.369028,0.576155
+4568423,h12,all folds pooled,B2 seasonal naive (last week),,212,114,58.7453,83.5512,43.8237,8.63971,0.331677,0.43089,46.3609,74.3498,0.125899,0.469253
+4568423,h12,all folds pooled,B3 climatology,,212,114,78.0475,103.369,58.2899,-41.5009,0.112083,0.128886,57.2049,102.099,-0.194465,0.364362
+4568423,h12,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,212,114,40.2805,57.0665,28.9857,-0.0916845,0.541744,0.734507,33.2719,48.7456,0.445658,0.618011
+4568423,h12,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,212,114,39.8304,55.4736,29.2909,0.391266,0.546865,0.749122,32.3813,48.2645,0.444794,0.624435
+4568423,h12,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,212,114,38.0351,54.7061,28.4719,0.672413,0.567289,0.756015,30.9487,46.6833,0.471171,0.643755
+4568423,h12,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,212,114,38.3948,54.7273,28.0761,1.24835,0.563197,0.755826,31.128,47.0251,0.463877,0.639003
+4568423,h24,all folds pooled,B1 persistence,,210,105,45.9719,66.6848,30.5804,0.392575,0,0,36.1322,56.6095,0,0
+4568423,h24,all folds pooled,B2 seasonal naive (yesterday),,210,105,45.9719,66.6848,30.5804,0.392575,0,0,36.1322,56.6095,0,0
+4568423,h24,all folds pooled,B2 seasonal naive (last week),,210,105,58.7741,83.7626,43.8237,8.84352,-0.278479,-0.57778,45.7978,74.336,-0.452634,-0.120482
+4568423,h24,all folds pooled,B3 climatology,,210,105,78.0813,103.586,57.9363,-41.6583,-0.698459,-1.41294,54.6727,101.275,-1.26347,-0.295768
+4568423,h24,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,210,105,38.6812,56.4182,29.1377,0.78693,0.158589,0.28421,31.5051,47.134,0.0969925,0.214937
+4568423,h24,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,210,105,38.0626,54.0824,28.4707,2.59809,0.172046,0.342254,30.4532,46.0167,0.111287,0.227484
+4568423,h24,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,210,105,37.2049,54.7851,25.1499,4.38731,0.190702,0.325051,29.3135,46.1645,0.126797,0.253778
+4568423,h24,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,210,105,36.7406,53.322,25.5843,0.879922,0.200803,0.36062,29.4641,44.6613,0.125145,0.267511
+4568423,h48,all folds pooled,B1 persistence,,204,102,49.8743,70.1037,34.0389,2.98238,0,0,39.1164,61.163,0,0
+4568423,h48,all folds pooled,B2 seasonal naive (yesterday),,204,102,49.8743,70.1037,34.0389,2.98238,0,0,39.1164,61.163,0,0
+4568423,h48,all folds pooled,B2 seasonal naive (last week),,204,102,58.9297,84.8393,44.893,11.4522,-0.181564,-0.464577,46.0273,75.1917,-0.40557,-0.000122536
+4568423,h48,all folds pooled,B3 climatology,,204,102,76.865,102.575,57.7959,-42.1482,-0.541174,-1.14092,53.6134,100.118,-0.980208,-0.165691
+4568423,h48,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,204,102,46.3699,64.171,34.8396,4.26172,0.0702643,0.162094,38.0967,55.6005,-0.0216044,0.157026
+4568423,h48,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,204,102,43.1194,57.414,35.1257,1.9554,0.135439,0.329261,36.2428,50.9654,0.0366909,0.231203
+4568423,h48,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,204,102,38.9456,53.845,29.0515,2.10126,0.219126,0.410058,31.603,47.447,0.145718,0.291541
+4568423,h48,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,204,102,39.1466,53.5963,29.5982,2.04989,0.215095,0.415495,31.7092,47.7334,0.13392,0.286216
+4568423,h72,all folds pooled,B1 persistence,,200,100,53.2651,78.8097,35.7092,4.17147,0,0,39.5215,69.7363,0,0
+4568423,h72,all folds pooled,B2 seasonal naive (yesterday),,200,100,53.2651,78.8097,35.7092,4.17147,0,0,39.5215,69.7363,0,0
+4568423,h72,all folds pooled,B2 seasonal naive (last week),,200,100,59.0431,85.7285,43.157,11.5009,-0.108477,-0.183291,45.5823,75.8921,-0.279993,0.0446852
+4568423,h72,all folds pooled,B3 climatology,,200,100,76.3843,102.091,57.3085,-40.9623,-0.434042,-0.678103,52.5593,99.6655,-0.923902,-0.0726796
+4568423,h72,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,200,100,52.7719,72.2733,37.5038,13.2407,0.00925773,0.158999,42.1461,64.8187,-0.121546,0.107952
+4568423,h72,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,200,100,44.5322,61.5026,31.8983,8.56814,0.163951,0.390985,36.6277,53.3936,0.016902,0.276916
+4568423,h72,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,200,100,42.3513,59.1201,31.5549,10.5397,0.204895,0.437256,32.9002,53.1999,0.113639,0.285546
+4568423,h72,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,200,100,42.8491,58.6646,33.173,11.8285,0.19555,0.445893,33.7596,53.9234,0.090022,0.291758
+4568423,nextday,all folds pooled,B1 persistence,,101,101,30.0983,41.4289,21.8921,1.72434,0,0,21.7858,39.5757,0,0
+4568423,nextday,all folds pooled,B2 seasonal naive (yesterday),,101,101,35.1052,47.0149,25.5203,3.05576,-0.166351,-0.287844,25.6081,45.9309,-0.3069,-0.0311149
+4568423,nextday,all folds pooled,B2 seasonal naive (last week),,101,101,46.2455,62.9286,36.4872,11.4652,-0.536483,-1.30722,33.8383,61.235,-0.899966,-0.192279
+4568423,nextday,all folds pooled,B3 climatology,,101,101,80.2116,103.256,65.5076,-46.609,-1.66499,-5.21189,50.6306,109.405,-2.88973,-0.862908
+4568423,nextday,all folds pooled,"LightGBM, PM2.5 and calendar only",pm_only,101,101,33.1219,43.1329,28.7074,12.8073,-0.100459,-0.0839531,27.2097,39.9543,-0.442829,0.113489
+4568423,nextday,all folds pooled,LightGBM + forecast weather (available at issue time),wx_fc,101,101,36.785,43.904,34.8637,15.8454,-0.222161,-0.123054,30.3194,42.5169,-0.698406,0.0961399
+4568423,nextday,all folds pooled,"LightGBM + oracle weather, UPPER BOUND (uses observed future weather)",wx_oracle,101,101,32.5495,41.7819,26.5407,11.9846,-0.0814395,-0.0171113,25.581,40.5375,-0.398427,0.12489
+4568423,nextday,all folds pooled,"LightGBM + oracle weather and boundary layer, UPPER BOUND (uses observed future weather)",wx_oracle_blh,101,101,31.4517,40.9248,25.7159,12.8253,-0.0449667,0.0241892,25.0739,38.7529,-0.295216,0.140431

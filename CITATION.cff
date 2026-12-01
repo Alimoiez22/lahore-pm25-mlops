@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Lahore PM2.5 Forecasting with MLOps: baselines, LightGBM, registry and drift monitoring on verified air-quality data"
+abstract: "A study of PM2.5 forecasting for Lahore on the verified data of Sentinel-AQ: simple baselines next to LightGBM point and quantile models, rolling-origin evaluation with a single test year, weather that is available at issue time separated from an oracle upper bound, an MLflow registry with guarded promotion, a FastAPI service and drift monitoring with delayed labels. Built with AI assistance (Claude Code); see the README."
+authors:
+  - family-names: "Moiez"
+    given-names: "Ali"
+version: "0.1.0"
+date-released: "2026-12-02"
+license: MIT
+repository-code: "https://github.com/Alimoiez22/lahore-pm25-mlops"
+keywords:
+  - forecasting
+  - air quality
+  - PM2.5
+  - Lahore
+  - LightGBM
+  - MLflow
+  - FastAPI
+  - drift monitoring
+  - data leakage
+  - OpenAQ
