@@ -275,8 +275,8 @@ make serve                                   # http://127.0.0.1:8000/docs
 Example request: `GET /forecast?location_id=8664&horizon=h24&issue_time=2024-11-05T13:00:00Z`.
 Horizons: `h1`, `h6`, `h12`, `h24`, `h48`, `h72`, `nextday`.
 
-Containers (MLflow server, API, demo): `make docker-demo`. This path was not run on the
-build machine; see [Limitations](#limitations).
+Containers (MLflow server, API, demo): `make docker-demo`. Run once on the build machine
+on 2 December 2026, on the synthetic fixture; see [Limitations](#limitations).
 
 ## Tests
 
@@ -322,8 +322,8 @@ The full list is in [docs/LIMITATIONS.md](docs/LIMITATIONS.md). The most importa
   station. For the reference monitor it runs over the test year.
 - The drift alarm as configured fired in almost every window and is not informative at
   this window size.
-- The Docker image was not built and the Compose stack was not started on the build
-  machine; only `docker compose config` was run.
+- The Docker path (`make docker-demo`) was run once, on the synthetic fixture only, not on
+  the real Lahore data.
 - Fire counts and PM10 are not used.
 
 ## How this was built

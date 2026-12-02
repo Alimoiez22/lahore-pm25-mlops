@@ -70,10 +70,11 @@ Plain statements of what this project does not show. Numbers are in `docs/RESULT
 
 ## Engineering
 
-21. **The Docker image was not built and the Compose stack was not started on the build
-    machine.** Another project was running timing benchmarks in Docker at the time. The
-    Compose file passes `docker compose config`; `make docker-demo` is untested. The
-    same demo runs without Docker (`make demo`) and in CI.
+21. **The Docker path was run once, by hand.** `make docker-demo` was run on the build
+    machine on 2 December 2026: the image built, the demo finished on the synthetic
+    fixture, and the API (`/health`, `/forecast`) and the MLflow server answered. It is
+    not run in CI and was not run on the real Lahore data. The same demo runs without
+    Docker (`make demo`) and in CI.
 22. **The API serves from files.** It answers for any past issue time in the exported
     data. There is no live feed and no authentication.
 23. **The forecasts table is SQLite**, which suits one writer.
