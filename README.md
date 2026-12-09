@@ -9,8 +9,8 @@ and drift monitoring with delayed labels.
 ![python](https://img.shields.io/badge/python-3.12-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
-**Author:** Ali Moiez. **Status:** built on 2 December 2026; design decisions are waiting
-for the author's review (see [How this was built](#how-this-was-built)).
+**Author:** Ali Moiez. **Status:** built on 2 December 2026; design decisions and the
+interpretation reviewed by the author on 9 December 2026 (see [How this was built](#how-this-was-built)).
 
 ## What it is
 
@@ -32,8 +32,11 @@ adds on top of that pipeline when it is evaluated honestly:
 - **RQ3.** Can drift monitoring detect degradation before labels arrive, and does a
   guarded retraining policy recover performance?
 
-The tables below give the measured numbers. What they mean is for the author to write
-(`docs/report_notes.md`).
+The tables below give the measured numbers. The interpretation, drafted by Claude from these
+tables and approved by the author, is in [docs/report_notes.md](docs/report_notes.md). In
+short: the model clearly beats persistence at 6 and 12 hours but misses the largest smog
+spikes; archived weather forecasts did not help; and with 72-hour-old observations the model
+is no better than climatology, so data latency decides whether this could run as a service.
 
 ## Data
 
@@ -337,12 +340,13 @@ author was away.
 
 - The git history shows the real dates. Nothing is backdated.
 - Every design choice the assistant made is listed in
-  [docs/DECISIONS.md](docs/DECISIONS.md) as "proposed by Claude, author to review".
-  Until the author has reviewed them they are proposals.
+  [docs/DECISIONS.md](docs/DECISIONS.md). The author reviewed and accepted all 25 on
+  9 December 2026; the reason for D08 (fire counts) was changed.
 - Citations were checked against official records by an automated step; several were
   checked at the level of the bibliographic record only ([docs/RESEARCH.md](docs/RESEARCH.md)).
-- The interpretation of the results and any report text are the author's work and are
-  not in this repository yet ([docs/report_notes.md](docs/report_notes.md)).
+- The interpretation in [docs/report_notes.md](docs/report_notes.md) was drafted by the
+  assistant from the generated tables and approved by the author on 9 December 2026. The
+  author's own motivation (box 1) is still to be written.
 
 ## Credits and data attribution
 
