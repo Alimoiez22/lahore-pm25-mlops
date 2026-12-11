@@ -1,5 +1,7 @@
 # Lahore PM2.5 forecasting with MLOps
 
+**[Project report (PDF)](report/Project_Report.pdf)** · [read it on GitHub](report/Project_Report.md)
+
 Hourly and next-day PM2.5 forecasts for Lahore, Pakistan, built on the verified data of
 [Sentinel-AQ](https://github.com/Alimoiez22/sentinel-aq): simple baselines, LightGBM
 point and quantile models, an MLflow registry with guarded promotion, a FastAPI service,
